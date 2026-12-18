@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10091b">
+<link rel="icon" type="image/webp" href="/assets/rioux-logo.webp">
+<meta name="description" content="RIOUX Studio — Web development, Discord bots, AI solutions and digital experiences.">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/rioux-logo.webp">
+<title>RIOUX Studio — Digital Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05020b;--green:#c084fc;--green2:#7c3aed;--accent-hot:#e879f9;--accent-soft:#d8b4fe;--text:#f4fff8;--muted:#a3b3a9;--r-lg:34px;--r-md:24px;--r-sm:16px;
+--glass:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.04));--edge:rgba(255,255,255,.16)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Cairo,system-ui,sans-serif;overflow-x:hidden;line-height:1.7}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+
+/* خلفية: كتل ضوئية تعطي للزجاج شي يكسّره */
+.orbs{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 22s ease-in-out infinite alternate}
+.o1{width:520px;height:520px;background:#b77aff;top:-160px;right:-120px;opacity:.38}
+.o2{width:420px;height:420px;background:#39204f;top:38%;left:-140px;animation-delay:-8s;opacity:.28}
+.o3{width:380px;height:380px;background:#d7b0ff;bottom:-120px;right:20%;animation-delay:-14s;opacity:.2}
+@keyframes drift{to{transform:translate(60px,80px) scale(1.15)}}
+
+/* الزجاج السائل */
+.glass{position:relative;background:var(--glass);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);
+border:1px solid var(--edge);border-radius:var(--r-md);
+box-shadow:inset 0 1.5px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.06),inset 0 0 30px rgba(255,255,255,.03),0 24px 60px rgba(0,0,0,.4);overflow:hidden}
+.glass::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;
+background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.22),transparent 60%)}
+.glass:hover::before{opacity:1}
+
+.wrap{width:min(1140px,92%);margin:auto}
+
+/* التنقل: كبسولة عائمة */
+nav{position:fixed;top:calc(14px + env(safe-area-inset-top));left:0;right:0;margin-inline:auto;z-index:50;width:min(1000px,94%);
+display:flex;align-items:center;justify-content:space-between;padding:8px 10px 8px 12px;border-radius:999px}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:.5px}
+.brand img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid rgba(184,76,255,.65)}
+.brand span{color:var(--green)}
+.links{display:flex;gap:4px}
+.links a{padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;color:#d3e2d9;transition:.25s}
+.links a:hover,.links a.on{background:rgba(255,255,255,.12);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:15px;color:#21132e;
+padding:13px 24px;border-radius:999px;background:linear-gradient(180deg,#ead7ff,#9b5de5);
+box-shadow:inset 0 1.5px 0 rgba(255,255,255,.7),inset 0 -2px 6px rgba(92,0,150,.45),0 10px 30px rgba(160,40,255,.35);transition:transform .25s cubic-bezier(.3,1.5,.5,1),box-shadow .25s}
+.btn:hover{transform:scale(1.045)}.btn:active{transform:scale(.97)}
+.btn.ghost{color:var(--text);background:rgba(255,255,255,.1);backdrop-filter:blur(20px);border:1px solid var(--edge);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.3)}
+.nav-btn{padding:10px 20px;font-size:14px}
+
+/* Hero */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:130px 0 70px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;font-size:13px;color:#e7d3ff}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 14px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1{font-size:clamp(42px,6.2vw,84px);line-height:1.05;margin:24px 0 18px;font-weight:900;letter-spacing:-2px}
+h1 em{font-style:normal;background:linear-gradient(120deg,#e2c5ff,var(--green) 55%,#b77aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:17px;max-width:520px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.stats{display:flex;gap:10px;margin-top:38px;flex-wrap:wrap}
+.stat{padding:14px 22px;border-radius:22px}
+.stat b{display:block;font-family:'Space Grotesk';font-size:22px;color:var(--green);direction:ltr}
+.stat span{font-size:12px;color:var(--muted)}
+
+.stage{position:relative;display:grid;place-items:center;min-height:420px}
+.logo-card{width:min(100%,440px);padding:12px;border-radius:var(--r-lg);transform:rotate(-3deg);animation:float 7s ease-in-out infinite}
+.logo-card img{width:100%;display:block;border-radius:24px}
+@keyframes float{50%{transform:rotate(-1deg) translateY(-14px)}}
+.logo-card{animation:float 7s ease-in-out infinite,logoGlow 4s ease-in-out infinite alternate}
+@keyframes logoGlow{from{box-shadow:0 18px 55px rgba(128,0,255,.22),0 0 18px rgba(190,70,255,.12)}to{box-shadow:0 24px 75px rgba(128,0,255,.48),0 0 38px rgba(210,80,255,.32)}}
+.brand img{object-fit:cover}
+.chip{position:absolute;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.c1{bottom:34px;left:0}.c2{top:30px;right:0;color:var(--green)}
+
+/* الأقسام */
+.section{padding:80px 0}
+.head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+.head h2{font-size:clamp(30px,4.5vw,48px);margin:0;font-weight:900;line-height:1.2}
+.sub{color:var(--muted);font-size:15px;max-width:440px;margin:0}
+
+/* Segmented control */
+.seg{position:relative;display:inline-flex;padding:5px;border-radius:999px;margin-bottom:22px}
+.seg button{position:relative;z-index:1;border:0;background:none;color:#cfe0d5;font:inherit;font-weight:700;font-size:14px;padding:9px 20px;border-radius:999px;cursor:pointer;transition:color .25s}
+.seg button.on{color:#21132e}
+.thumb{position:absolute;z-index:0;top:5px;bottom:5px;border-radius:999px;background:linear-gradient(180deg,#ead7ff,#9b5de5);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 6px 18px rgba(184,108,255,.35);transition:left .45s cubic-bezier(.3,1.35,.5,1),width .45s cubic-bezier(.3,1.35,.5,1)}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{padding:26px;display:flex;flex-direction:column;transition:transform .4s cubic-bezier(.3,1.4,.5,1),opacity .3s}
+.card:hover{transform:translateY(-6px) scale(1.015)}
+.card.hide{display:none}
+.ico{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:22px;color:var(--green);
+background:linear-gradient(145deg,rgba(184,108,255,.22),rgba(184,108,255,.05));border:1px solid rgba(184,108,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.card h3{margin:18px 0 6px;font-size:20px}
+.card p{margin:0;color:var(--muted);font-size:14px;flex:1}
+.price{margin-top:20px;font-family:'Space Grotesk',Cairo,sans-serif;font-size:26px;font-weight:700;color:var(--green)}
+.price small{font-size:13px;color:var(--muted)}.price.ask{font-family:Cairo;font-size:17px}
+.note{color:#8fa197;font-size:13px;margin-top:16px}
+
+/* أدوات العميل والبحث */
+.service-tools{display:flex;align-items:center;gap:12px;padding:8px 14px;margin:0 0 18px;max-width:620px}
+.service-tools>span{font-size:25px;color:var(--green)}
+.service-tools input{border:0;background:transparent;box-shadow:none;padding:10px 4px;min-width:0}
+.clear-search{border:1px solid var(--edge);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:8px 14px;font:inherit;cursor:pointer}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.tool-card{padding:24px}.tool-card h3{margin:12px 0 6px}.tool-card p{color:var(--muted);font-size:14px;margin:0}
+.brief-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.brief-form .full{grid-column:1/-1}
+.brief-result{white-space:pre-wrap;color:#dce8e0;background:rgba(0,0,0,.25);border:1px solid var(--edge);border-radius:16px;padding:16px;min-height:70px;font-size:14px}
+.checklist{display:grid;gap:10px;margin-top:14px}.checklist label{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--edge);border-radius:14px;background:rgba(255,255,255,.04)}.checklist input{width:auto;accent-color:var(--green)}
+@media(max-width:760px){.tool-grid{grid-template-columns:1fr}.brief-form{grid-template-columns:1fr}.brief-form .full{grid-column:auto}}
+
+/* الطلب */
+.order{display:grid;grid-template-columns:.8fr 1.2fr;gap:16px}
+.info{padding:34px}
+.info h3{font-size:28px;margin:0 0 10px}.info p{color:var(--muted);font-size:15px}
+.line{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px;color:#dbeae1}
+.line i{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--green);background:rgba(184,108,255,.12);border:1px solid rgba(160,40,255,.35)}
+form{padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:600;color:#cbd9d0}
+input,select,textarea{width:100%;font:inherit;font-size:15px;color:#fff;padding:14px 16px;border-radius:var(--r-sm);outline:0;
+border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.28);box-shadow:inset 0 2px 6px rgba(0,0,0,.25);transition:.25s}
+input::placeholder,textarea::placeholder{color:#78897f}
+input:focus,select:focus,textarea:focus{border-color:rgba(184,108,255,.7);background:rgba(0,0,0,.4);box-shadow:inset 0 2px 6px rgba(0,0,0,.25),0 0 0 4px rgba(184,108,255,.14)}
+select option{background:#0b120d}textarea{min-height:110px;resize:vertical}
+form .btn{grid-column:1/-1;margin-top:4px;padding:16px}
+
+footer{padding:34px 0 120px;color:#7f9187;font-size:13px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08);padding-top:24px}
+
+.social{display:flex;gap:10px;flex-wrap:wrap}.soc{display:inline-flex;align-items:center;gap:9px;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;color:#e6f5ec;transition:transform .3s cubic-bezier(.3,1.5,.5,1),color .25s}.soc:hover{transform:scale(1.06);color:var(--green)}.info .social{margin-top:24px}.foot .social{gap:8px}
+/* إشعار */
+.toast{position:fixed;top:calc(84px + env(safe-area-inset-top));left:50%;z-index:99;padding:14px 24px;border-radius:999px;font-weight:700;font-size:14px;
+transform:translate(-50%,-30px) scale(.9);opacity:0;pointer-events:none;transition:.45s cubic-bezier(.3,1.5,.5,1)}
+.toast.show{transform:translate(-50%,0) scale(1);opacity:1}
+
+/* شريط التبويب السفلي (موبايل) */
+.tabbar{display:none}
+
+@media(max-width:860px){
+ .links,.nav-btn{display:none}
+ nav{justify-content:center}
+ .hero{grid-template-columns:1fr;padding-top:110px;gap:10px;min-height:auto}
+ .stage{min-height:340px}.chip{font-size:12px}
+ .grid,.work-grid{grid-template-columns:1fr 1fr}.order{grid-template-columns:1fr}
+ .section{padding:56px 0}
+ .tabbar{display:flex;position:fixed;z-index:60;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(380px,92%);padding:7px;border-radius:999px;justify-content:space-between}
+ .tabbar a{flex:1;text-align:center;padding:9px 4px;border-radius:999px;font-size:12px;font-weight:700;color:#cfe0d5;display:flex;flex-direction:column;align-items:center;line-height:1.3;transition:.3s}
+ .tabbar a b{font-size:17px;font-weight:400}
+ .tabbar a.on{background:rgba(255,255,255,.16);color:var(--green);box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+}
+@media(max-width:560px){
+ .grid,.work-grid{grid-template-columns:1fr}form{grid-template-columns:1fr;padding:22px}
+ .head{display:block}.head .sub{margin-top:10px}
+ h1{letter-spacing:-1px}.chip{display:none}.seg{max-width:100%;overflow-x:auto}.seg button{padding:9px 15px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* RIOUX cinematic 3D intro */
+#introLoader{position:fixed;inset:0;z-index:9999;background:radial-gradient(ellipse at center,#241333 0%,#090311 48%,#030106 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .8s ease,visibility .8s ease}
+#introLoader.done{opacity:0;visibility:hidden;pointer-events:none}
+.loader-orbit{width:150px;height:150px;display:grid;place-items:center;position:relative;perspective:700px;animation:loaderFloat 2.4s ease-in-out infinite}
+.loader-orbit:before,.loader-orbit:after{content:"";position:absolute;inset:-14px;border:1px solid rgba(196,108,255,.65);border-radius:34%;transform:rotateX(65deg) rotateZ(0);box-shadow:0 0 24px rgba(170,65,255,.35);animation:orbitSpin 4s linear infinite}
+.loader-orbit:after{inset:-24px;border-color:rgba(255,255,255,.24);transform:rotateX(65deg) rotateZ(60deg);animation-duration:6s;animation-direction:reverse}
+.loader-orbit img{width:112px;height:112px;object-fit:cover;border-radius:28px;box-shadow:0 0 45px rgba(168,69,255,.6);animation:logo3d 3s ease-in-out infinite}
+.loader-word{font:800 24px 'Space Grotesk',sans-serif;letter-spacing:3px;color:#fff}.loader-word span{color:#d6b2ff}
+#introLoader small{color:#bca9cb;font-family:Cairo,sans-serif}
+.loader-line{width:170px;height:3px;background:#39234b;border-radius:10px;overflow:hidden}.loader-line i{display:block;width:40%;height:100%;background:linear-gradient(90deg,#9b5de5,#fff,#d6b2ff);animation:loadBar 1.6s ease-in-out infinite}
+@keyframes loaderFloat{50%{transform:translateY(-10px)}}
+@keyframes orbitSpin{to{transform:rotateX(65deg) rotateZ(360deg)}}
+@keyframes logo3d{0%,100%{transform:rotateY(-12deg) rotateX(5deg)}50%{transform:rotateY(12deg) rotateX(-5deg) scale(1.04)}}
+@keyframes loadBar{0%{transform:translateX(-120%)}100%{transform:translateX(360%)}}
+@media(prefers-reduced-motion:reduce){#introLoader *{animation:none!important;transition:none!important}}
+
+
+/* Algeria / Oran map */
+.map-shell{padding:16px;overflow:hidden}
+.map-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.map-top strong,.map-top small{display:block}
+.map-top small,.map-note{color:var(--muted);font-size:13px;margin-top:5px}
+.map-mode{border:1px solid var(--edge);border-radius:999px;padding:9px 16px;background:rgba(255,255,255,.08);color:#fff;font:inherit;cursor:pointer}
+#algeriaMap{height:420px;width:100%;border-radius:16px;overflow:hidden;background:linear-gradient(145deg,#172b28,#172033)}
+#algeriaMap .leaflet-container{font-family:inherit}
+#algeriaMap .leaflet-control-attribution{font-size:10px}
+.map-shell.is-3d #algeriaMap{transform:perspective(1100px) rotateX(9deg) scale(.97);transform-origin:center top;box-shadow:0 25px 50px #0008;transition:transform .5s ease}
+#algeriaMap{transition:transform .5s ease}
+.oran-pulse{width:20px;height:20px;border-radius:50%;background:#b77aff;border:3px solid #fff;box-shadow:0 0 0 0 #b77affb0;animation:oranPulse 1.8s infinite}
+@keyframes oranPulse{0%{box-shadow:0 0 0 0 #b77affb0}70%{box-shadow:0 0 0 18px #b77aff00}100%{box-shadow:0 0 0 0 #b77aff00}}
+@media(max-width:650px){#algeriaMap{height:330px}.map-top{align-items:flex-start}}
+
+/* RIOUX V9 cinematic 3D + 2D motion */
+:root{--motion-purple:#b77aff;--motion-cyan:#d6b2ff}
+#scrollProgress{position:fixed;top:0;left:0;width:100%;height:3px;z-index:10001;background:#ffffff12}#scrollProgress i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c2cff,#e66bff,#e0c6ff);box-shadow:0 0 16px #c18aff}
+#fxCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.8}
+body:after{content:none!important;display:none!important}
+.hero{perspective:1200px}.stage{perspective:1100px;transform-style:preserve-3d}.logo-card{transform-style:preserve-3d;will-change:transform}.logo-card img{transform:translateZ(24px);filter:drop-shadow(0 25px 28px #0008)}
+.stage:before,.stage:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #c77bff55;border-radius:38%;pointer-events:none;filter:drop-shadow(0 0 18px #b77aff55)}.stage:before{transform:rotateX(67deg) rotateZ(20deg);animation:stageOrbit 13s linear infinite}.stage:after{width:245px;height:245px;border-color:#e0c6ff44;transform:rotateX(68deg) rotateZ(-25deg);animation:stageOrbit 19s linear infinite reverse}@keyframes stageOrbit{to{transform:rotateX(67deg) rotateZ(380deg)}}
+h1 em{background-size:220% auto;animation:gradientFlow 5s ease-in-out infinite alternate}@keyframes gradientFlow{to{background-position:100% center;filter:drop-shadow(0 0 18px #bc54ff88)}}
+.pill{animation:pillBreathe 3s ease-in-out infinite}@keyframes pillBreathe{50%{box-shadow:0 0 28px #b77aff35,inset 0 0 18px #fff1}}
+.reveal{opacity:0;transform:translateY(36px) scale(.985);filter:blur(5px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1),filter .8s ease}.reveal.is-visible{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}.reveal-left{transform:translateX(-42px) rotateY(8deg)}.reveal-right{transform:translateX(42px) rotateY(-8deg)}
+.card,.tool-card,.stat,.info{transform-style:preserve-3d;will-change:transform}.card:after,.tool-card:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:linear-gradient(120deg,transparent 15%,#fff2 48%,transparent 72%);transform:translateX(-110%)}.card:hover:after,.tool-card:hover:after{opacity:1;animation:shineSweep .9s ease}@keyframes shineSweep{to{transform:translateX(110%)}}
+.card:hover .ico{transform:translateZ(18px) rotate(-7deg) scale(1.08);box-shadow:0 0 28px #b77aff55}.ico{transition:transform .45s cubic-bezier(.2,1.4,.4,1),box-shadow .35s}
+.float-tag{position:absolute;z-index:3;padding:9px 14px;border-radius:15px;background:#180b28cc;border:1px solid #d6b2ff66;box-shadow:0 12px 35px #0008,0 0 22px #a76bdb35;backdrop-filter:blur(14px);font:700 12px 'Space Grotesk',Cairo,sans-serif;animation:tagFloat 5s ease-in-out infinite}.float-tag.t1{top:8%;left:3%;animation-delay:-1s}.float-tag.t2{bottom:9%;right:2%;animation-delay:-3s}.float-tag.t3{top:48%;right:-5%;animation-delay:-2s}@keyframes tagFloat{0%,100%{translate:0 0;rotate:-3deg}50%{translate:0 -17px;rotate:4deg}}
+.btn{isolation:isolate;overflow:hidden}.btn:before{content:"";position:absolute;inset:-60%;z-index:-1;background:linear-gradient(110deg,transparent 40%,#fff9 50%,transparent 60%);transform:translateX(-80%) rotate(12deg);transition:transform .7s}.btn:hover:before{transform:translateX(80%) rotate(12deg)}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;background:#fff8;transform:scale(0);animation:rippleOut .65s ease-out forwards}@keyframes rippleOut{to{transform:scale(1);opacity:0}}
+.section .head h2:after{content:"";display:block;width:68px;height:3px;margin-top:12px;border-radius:9px;background:linear-gradient(90deg,#b77aff,#e0c6ff);box-shadow:0 0 15px #b77aff88;animation:linePulse 3s ease-in-out infinite alternate}@keyframes linePulse{to{width:112px;filter:brightness(1.5)}}
+.map-shell.is-3d{transform:perspective(1200px) rotateX(5deg) rotateY(-1deg);box-shadow:0 30px 80px #0009,0 0 45px #b77aff22}
+@media(max-width:760px){.stage:before{width:140px;height:140px}.stage:after{width:190px;height:190px}.float-tag.t3{right:0}}
+@media(prefers-reduced-motion:reduce){#fxCanvas,body:after{display:none!important}.reveal,.reveal-left,.reveal-right{opacity:1!important;transform:none!important;filter:none!important}.stage:before,.stage:after,.float-tag{animation:none!important}}
+
+
+/* RIOUX V11 client portal + assistant */
+.portal-wrap{padding:24px}.portal-auth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.portal-auth .field{margin-bottom:10px}.portal-dashboard{display:none}.portal-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.portal-stat{padding:16px;border:1px solid var(--edge);border-radius:18px;background:rgba(255,255,255,.045)}.portal-stat b{display:block;font-size:1.5rem;color:#d9a4ff}.portal-list{display:grid;gap:10px}.portal-item{padding:14px;border:1px solid var(--edge);border-radius:16px;background:rgba(255,255,255,.04)}.portal-item small{color:var(--muted)}.pay-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}.pay-form .full{grid-column:1/-1}.assistant-launch{position:fixed;z-index:80;left:22px;bottom:24px;width:62px;height:62px;border:1px solid #d9a4ff;border-radius:50%;background:radial-gradient(circle at 30% 25%,#e8c5ff,#7440a8 55%,#25003f);color:white;font-size:25px;box-shadow:0 0 28px #a43cff99;cursor:pointer;animation:assistantPulse 2.6s infinite}.assistant-panel{display:none;position:fixed;z-index:81;left:22px;bottom:98px;width:min(390px,calc(100vw - 28px));height:min(570px,70vh);border:1px solid #b96aff88;border-radius:24px;background:rgba(13,7,23,.97);backdrop-filter:blur(24px);box-shadow:0 18px 70px #000b;overflow:hidden;direction:rtl}.assistant-panel.open{display:flex;flex-direction:column}.assistant-head{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff20}.assistant-head strong{color:#e1baff}.assistant-messages{padding:14px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:10px}.assistant-msg{max-width:88%;padding:10px 13px;border-radius:15px;background:#ffffff12;white-space:pre-wrap;overflow-wrap:anywhere}.assistant-msg.user{align-self:flex-start;background:#7521a8}.assistant-msg.bot{align-self:flex-end}.assistant-form{display:flex;gap:8px;padding:12px;border-top:1px solid #ffffff20}.assistant-form input{min-width:0;flex:1;border:1px solid #ffffff30;border-radius:13px;background:#ffffff10;color:white;padding:11px}.assistant-form button{border:0;border-radius:13px;padding:0 16px;background:#8c31d1;color:#fff}.assistant-close{border:0;background:transparent;color:white;font-size:22px;cursor:pointer}
+@keyframes assistantPulse{50%{box-shadow:0 0 38px #bd70ffcc,0 0 0 8px #9d40d522}}
+@media(max-width:700px){.portal-auth,.portal-stats,.pay-form{grid-template-columns:1fr}.portal-wrap{padding:16px}.assistant-launch{left:14px;bottom:82px}.assistant-panel{left:10px;bottom:150px;height:min(540px,65vh)}}
+
+.playground-shell{padding:22px;overflow:hidden}.playground-stage{height:340px;display:grid;place-items:center;perspective:900px;position:relative;isolation:isolate;background:radial-gradient(ellipse at center,#54118a55,transparent 62%);border-radius:24px;overflow:hidden}.playground-object{width:150px;height:150px;position:relative;transform-style:preserve-3d;transition:transform .18s ease-out}.playground-core{position:absolute;inset:18px;border-radius:34%;background:radial-gradient(circle at 28% 24%,#fff,#dcaaff 12%,#9a36ec 42%,#27004b 78%);box-shadow:inset -16px -20px 34px #160026,0 0 45px #b04bff99,0 0 100px #8b22e955;animation:coreMorph 7s ease-in-out infinite alternate}.playground-ring{position:absolute;inset:-38px;border:2px solid #d7a3ffbb;border-radius:50%;transform:rotateX(68deg) rotateZ(20deg);box-shadow:0 0 18px #a76bdb88;animation:ringSpin 7s linear infinite}.playground-ring.r2{inset:-62px;border-color:#8bceff99;transform:rotateY(70deg) rotateX(20deg);animation-duration:11s;animation-direction:reverse}.playground-ring.r3{inset:-80px;border-style:dashed;border-color:#ffb6f788;transform:rotateX(76deg) rotateY(18deg);animation-duration:17s}.playground-dot{position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 20px #fff;top:12px;left:8px}.playground-controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}.playground-controls button{border:1px solid #ffffff35;border-radius:999px;padding:10px 16px;background:#ffffff10;color:white;cursor:pointer}.playground-controls button.active{background:#8e32c8;border-color:#d5a0ff}.playground-caption{text-align:center;color:var(--muted);font-size:.9rem}
+@keyframes ringSpin{to{rotate:360deg}}@keyframes coreMorph{to{border-radius:50%;transform:rotateY(25deg) rotateX(-15deg) scale(.92)}}
+@media(prefers-reduced-motion:reduce){.playground-ring,.playground-core,.assistant-launch{animation:none!important}}
+
+/* RIOUX V13 INSANE EXPERIENCE */
+:root{--v13-glow:#c45cff;--v13-cyan:#75e7ff}
+::selection{background:#a23be8;color:#fff}
+body{background-image:radial-gradient(ellipse at 50% -18%,#48106d55,transparent 48%),linear-gradient(180deg,#05020b 0%,#090414 52%,#05020b 100%)}
+.orb{mix-blend-mode:screen}
+.glass{transition:border-color .35s,box-shadow .35s,transform .35s}
+.glass:hover{border-color:#d6b2ff66;box-shadow:inset 0 1px #fff5,0 28px 75px #0009,0 0 34px #a43cff18}
+.hero .stage{filter:drop-shadow(0 35px 50px #0009)}
+.hero .logo-card{transition:transform .2s ease-out,filter .35s}
+.hero .logo-card:hover{filter:drop-shadow(0 0 28px #bd62ff77)}
+.btn,.playground-controls button,.assistant-form button{transition:transform .22s,filter .22s,box-shadow .22s}
+.btn:hover,.playground-controls button:hover,.assistant-form button:hover{transform:translateY(-2px);filter:brightness(1.13);box-shadow:0 10px 30px #9e3fe744}
+.assistant-head{background:linear-gradient(110deg,#43116c,#170a28 72%)}
+.assistant-status{display:inline-flex;align-items:center;gap:6px;color:#aeeec9;font-size:11px}
+.assistant-status:before{content:"";width:7px;height:7px;border-radius:50%;background:#54e49a;box-shadow:0 0 12px #54e49a}
+.assistant-tools{display:flex;gap:6px;align-items:center}
+.assistant-tools button{border:1px solid #ffffff24;border-radius:9px;background:#ffffff0b;color:#ddd;padding:5px 8px;font-size:11px;cursor:pointer}
+.assistant-msg.typing{opacity:.72;letter-spacing:2px}
+.assistant-msg.error{border:1px solid #ff6b6b66;color:#ffc1c1}
+#v13Toast{position:fixed;z-index:120;bottom:22px;left:50%;translate:-50% 20px;opacity:0;pointer-events:none;padding:10px 16px;border:1px solid #bd7aff66;border-radius:999px;background:#160a25ee;color:#fff;box-shadow:0 12px 40px #0009;transition:.25s;font-size:13px}
+#v13Toast.show{opacity:1;translate:-50% 0}
+@media(max-width:700px){.glass:hover{transform:none}.assistant-tools button{padding:5px 6px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* RIOUX Studio — Mauve identity refinement */
+:root{--green:#c084fc;--green2:#7c3aed;--accent-hot:#e879f9;--accent-soft:#d8b4fe;--text:#fbf7ff;--muted:#c0b2ce;--edge:rgba(214,178,255,.22)}
+body{background-color:#090611}
+.btn{color:#21132e;background:linear-gradient(135deg,#ead7ff,#b77aff 58%,#7440a8);box-shadow:0 10px 34px #9b5de544,inset 0 1px #fff9}
+.btn.ghost{color:#fbf7ff}
+.brand img{border-color:#c18aff;box-shadow:0 0 18px #9b5de566}
+.o1{background:#b77aff}.o2{background:#7440a8}.o3{background:#d7b0ff}
+::selection{background:#9b5de5;color:white}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* V20 ULTIMATE — continuously moving mauve / neon-purple identity */
+:root{--motion-gradient:linear-gradient(115deg,#8b5cf6 0%,#d8b4fe 22%,#a855f7 48%,#e879f9 72%,#7c3aed 100%);--motion-speed:16s}
+body{background-image:radial-gradient(ellipse at 12% 8%,#6d28d933,transparent 36%),radial-gradient(ellipse at 88% 42%,#c026d322,transparent 34%),linear-gradient(145deg,#08050f,#10091b 48%,#07040d);background-size:160% 160%;animation:riouxAmbient var(--motion-speed) ease-in-out infinite alternate}
+@keyframes riouxAmbient{0%{background-position:0% 20%}100%{background-position:100% 80%}}
+h1 em,.price,.stat b,.brand span,.ico,.service-tools>span{background:var(--motion-gradient);background-size:260% 260%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:riouxColorFlow 9s ease-in-out infinite alternate}
+.btn:not(.ghost),.pill,.seg button.on{background-image:var(--motion-gradient);background-size:260% 260%;animation:riouxColorFlow 11s ease-in-out infinite alternate}
+.glass,.card,.tool-card,.portal-item,.portal-stat{transition:border-color .35s,box-shadow .35s,transform .35s}
+.glass:hover,.card:hover,.tool-card:hover{border-color:#c084fc88;box-shadow:0 22px 65px #7c3aed22,0 0 28px #c026d322}
+@keyframes riouxColorFlow{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* V20.1 MOTION REFINEMENT — smoother, richer and less noisy */
+:root{--green:#c49aff;--green2:#8b35e8;--accent-hot:#f0a4ff;--accent-soft:#e4c8ff;--motion-gradient:linear-gradient(115deg,#7c3aed 0%,#b77aff 24%,#f0b4df 48%,#a855f7 72%,#6d28d9 100%)}
+body{background-color:#07050c;background-image:radial-gradient(ellipse at 15% 12%,#7c3aed25,transparent 34%),radial-gradient(ellipse at 86% 46%,#c026d31b,transparent 32%),linear-gradient(145deg,#07050c,#10091b 54%,#08050e);background-size:160% 160%,170% 170%,100% 100%;animation:riouxAmbient 24s cubic-bezier(.45,0,.55,1) infinite alternate}
+.orbs{isolation:isolate}.orbs:after{content:"";position:absolute;inset:-28%;z-index:0;pointer-events:none;background:conic-gradient(from 35deg at 50% 50%,transparent 0 18%,#9b5de51a 28%,transparent 39% 57%,#e879f918 68%,transparent 80%);filter:blur(55px);animation:auroraTurn 38s linear infinite}
+.orb{filter:blur(86px);will-change:transform,opacity;mix-blend-mode:screen}.o1{animation:orbDriftA 25s ease-in-out infinite alternate}.o2{animation:orbDriftB 31s ease-in-out infinite alternate}.o3{animation:orbDriftC 28s ease-in-out infinite alternate}
+@keyframes auroraTurn{to{transform:rotate(360deg) scale(1.08)}}
+@keyframes orbDriftA{0%{transform:translate3d(0,0,0) scale(.94)}100%{transform:translate3d(-7vw,5vh,0) scale(1.12)}}
+@keyframes orbDriftB{0%{transform:translate3d(0,0,0) scale(1.05)}100%{transform:translate3d(6vw,-7vh,0) scale(.88)}}
+@keyframes orbDriftC{0%{transform:translate3d(0,0,0) scale(.9)}100%{transform:translate3d(-4vw,-5vh,0) scale(1.16)}}
+.links a:hover,.links a.on{background:linear-gradient(120deg,#a855f72b,#e879f91c);box-shadow:inset 0 0 0 1px #d8b4fe35,0 6px 24px #8b35e822}
+.btn:not(.ghost){color:#190d27;background-size:220% 220%;box-shadow:0 10px 32px #8b35e84d,0 0 0 1px #f3ddff30,inset 0 1px #fff9;transition:transform .32s cubic-bezier(.2,1.4,.4,1),box-shadow .32s,filter .32s}
+.btn:not(.ghost):hover{transform:translateY(-3px) scale(1.025);box-shadow:0 16px 42px #a855f766,0 0 28px #e879f933;filter:saturate(1.12)}
+.glass{border-color:#d8b4fe24;box-shadow:inset 0 1px #fff2,inset 0 0 30px #c084fc08,0 24px 60px #0007;transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .4s,box-shadow .4s}
+.card,.tool-card,.portal-item,.portal-stat,.stat{border-color:#d8b4fe24;transition:transform .42s cubic-bezier(.2,.85,.25,1),border-color .35s,box-shadow .4s,background .4s}
+.card:hover,.tool-card:hover,.portal-item:hover,.portal-stat:hover,.stat:hover{transform:translateY(-7px);border-color:#d8b4fe77;box-shadow:0 22px 48px #0008,0 0 30px #8b35e826}
+.ico{color:#dfc2ff;background:linear-gradient(145deg,#a855f735,#e879f914);border-color:#c084fc55;box-shadow:inset 0 1px #fff3,0 8px 22px #8b35e81a}
+.dot{background:#e8c5ff;box-shadow:0 0 14px #c084fc,0 0 28px #a855f755}
+.logo-card{transform-style:preserve-3d;animation:logoFloatRefined 8s ease-in-out infinite,logoGlow 5s ease-in-out infinite alternate}
+@keyframes logoFloatRefined{0%,100%{transform:translateY(0) rotate(-2deg) perspective(900px) rotateY(-3deg)}50%{transform:translateY(-13px) rotate(1deg) perspective(900px) rotateY(3deg)}}
+.chip{border-color:#d8b4fe2e;box-shadow:0 12px 32px #0006,0 0 20px #8b35e822;backdrop-filter:blur(16px)}
+.seg .thumb{box-shadow:inset 0 1px #fff9,0 6px 22px #8b35e855}
+input:focus,select:focus,textarea:focus{border-color:#c084fc!important;box-shadow:0 0 0 3px #a855f72a,0 0 22px #a855f722}
+::selection{background:#9b5de5;color:#fff}
+@media(max-width:760px){.orb{filter:blur(68px)}.card:hover,.tool-card:hover,.portal-item:hover,.portal-stat:hover,.stat:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.orbs:after{display:none}.orb,.logo-card{animation:none!important}}
+
+
+/* V20.2 — real theme controls + visible chromatic motion */
+:root{--theme-a:#a855f7;--theme-b:#d8b4fe;--theme-c:#e879f9;--theme-d:#6d28d9;--theme-glow:rgba(168,85,247,.34)}
+body{--motion-gradient:linear-gradient(115deg,var(--theme-d),var(--theme-a) 24%,var(--theme-b) 48%,var(--theme-c) 72%,var(--theme-d));}
+body[data-rioux-theme="ocean"]{--theme-a:#06b6d4;--theme-b:#a5f3fc;--theme-c:#3b82f6;--theme-d:#164e9a;--theme-glow:rgba(6,182,212,.34)}
+body[data-rioux-theme="rose"]{--theme-a:#ec4899;--theme-b:#fbcfe8;--theme-c:#fb7185;--theme-d:#9d174d;--theme-glow:rgba(236,72,153,.34)}
+body[data-rioux-theme="emerald"]{--theme-a:#10b981;--theme-b:#a7f3d0;--theme-c:#84cc16;--theme-d:#065f46;--theme-glow:rgba(16,185,129,.32)}
+body[data-rioux-theme="mauve"]{--theme-a:#a855f7;--theme-b:#d8b4fe;--theme-c:#e879f9;--theme-d:#6d28d9;--theme-glow:rgba(168,85,247,.34)}
+body[data-color-motion="on"]{background-image:radial-gradient(ellipse at 12% 8%,color-mix(in srgb,var(--theme-a) 24%,transparent),transparent 36%),radial-gradient(ellipse at 88% 42%,color-mix(in srgb,var(--theme-c) 18%,transparent),transparent 34%),linear-gradient(145deg,#08050f,#10091b 48%,#07040d);background-size:180% 180%;animation:riouxAmbient 13s ease-in-out infinite alternate}
+body[data-color-motion="off"]{animation:none!important}
+body[data-color-motion="on"] .orb{background:var(--theme-a);filter:blur(88px);opacity:.32;animation-duration:17s}
+body[data-color-motion="on"] .o2{background:var(--theme-d)}body[data-color-motion="on"] .o3{background:var(--theme-b)}
+body[data-color-motion="on"] .glass,body[data-color-motion="on"] .card,body[data-color-motion="on"] .tool-card{border-color:color-mix(in srgb,var(--theme-b) 28%,transparent)}
+body[data-color-motion="on"] .glass:hover,body[data-color-motion="on"] .card:hover,body[data-color-motion="on"] .tool-card:hover{border-color:var(--theme-b);box-shadow:0 22px 65px var(--theme-glow),0 0 32px color-mix(in srgb,var(--theme-c) 24%,transparent)}
+body[data-color-motion="on"] h1 em,body[data-color-motion="on"] .price,body[data-color-motion="on"] .stat b,body[data-color-motion="on"] .brand span,body[data-color-motion="on"] .ico,body[data-color-motion="on"] .service-tools>span{background:var(--motion-gradient);background-size:300% 300%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:riouxColorFlow 5s ease-in-out infinite alternate}
+body[data-color-motion="on"] .btn:not(.ghost),body[data-color-motion="on"] .pill,body[data-color-motion="on"] .seg button.on{background-image:var(--motion-gradient);background-size:300% 300%;animation:riouxColorFlow 7s ease-in-out infinite alternate}
+#riouxThemeDock{position:fixed;z-index:130;right:18px;bottom:22px;direction:rtl;font-family:Cairo,system-ui,sans-serif}
+#riouxThemeToggle{border:1px solid #d8b4fe88;border-radius:999px;padding:11px 17px;background:linear-gradient(115deg,#27123d,#12091d);color:#fff;font:800 13px Cairo;box-shadow:0 10px 35px #0009,0 0 24px var(--theme-glow);cursor:pointer;backdrop-filter:blur(18px);transition:.3s}
+#riouxThemeToggle:hover{transform:translateY(-3px);box-shadow:0 14px 40px var(--theme-glow)}
+#riouxThemePanel{display:none;position:absolute;right:0;bottom:58px;width:248px;padding:15px;border:1px solid #d8b4fe66;border-radius:20px;background:#10091bf2;box-shadow:0 18px 60px #000b,0 0 30px var(--theme-glow);backdrop-filter:blur(22px)}
+#riouxThemePanel.open{display:block;animation:themePanelIn .28s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes themePanelIn{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+#riouxThemePanel strong{display:block;margin-bottom:10px;color:#fff;font-size:13px}
+.rioux-swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rioux-swatch{height:36px;border:2px solid #ffffff33;border-radius:11px;cursor:pointer;transition:transform .2s,border-color .2s;position:relative}
+.rioux-swatch:hover{transform:translateY(-3px) scale(1.06)}.rioux-swatch[aria-pressed="true"]{border-color:white;box-shadow:0 0 0 2px var(--theme-a),0 0 18px var(--theme-glow)}
+.rioux-motion-toggle{width:100%;margin-top:12px;border:1px solid #ffffff2b;border-radius:12px;padding:9px;background:#ffffff10;color:#fff;font:700 12px Cairo;cursor:pointer}
+#riouxThemePanel small{display:block;color:#bda9cb;font-size:10px;margin-top:9px}
+@media(max-width:600px){#riouxThemeDock{right:12px;bottom:88px}#riouxThemePanel{width:225px}}
+@media(prefers-reduced-motion:reduce){body[data-color-motion="on"]{animation:none!important}#riouxThemePanel.open{animation:none}}
+
+
+
+/* V22: cinematic 3D loading and animated depth background */
+#introLoader{background:radial-gradient(ellipse at 50% 42%,#392052 0%,#12091f 48%,#030107 100%)!important;isolation:isolate;overflow:hidden}
+#introLoader:before,#introLoader:after{content:"";position:absolute;width:min(72vw,620px);aspect-ratio:1;border:1px solid #c084fc35;border-radius:42%;transform:rotateX(68deg) rotateZ(0deg);box-shadow:0 0 65px #a855f722,inset 0 0 55px #a855f711;animation:loaderPlanet 12s linear infinite;pointer-events:none}
+#introLoader:after{width:min(54vw,440px);animation-duration:17s;animation-direction:reverse;border-color:#e879f944}
+.loader-orbit{z-index:1;width:164px;height:164px;transform-style:preserve-3d}
+.loader-orbit img{transform:translateZ(34px);border:1px solid #e9d5ff88}
+.loader-word,.loader-line,#introLoader small{z-index:1}
+.loader-word{color:#fff!important;text-shadow:0 0 24px #c084fc99}
+.loader-cube{position:absolute;width:36px;height:36px;border:1px solid #e9d5ff88;transform-style:preserve-3d;animation:loaderCube 7s linear infinite;pointer-events:none}
+.loader-cube:before,.loader-cube:after{content:"";position:absolute;inset:0;border:1px solid #e879f9aa;transform:rotateY(60deg)}
+.loader-cube:after{transform:rotateX(60deg)}
+@keyframes loaderCube{to{transform:rotateX(360deg) rotateY(540deg) rotateZ(360deg)}}
+@keyframes loaderPlanet{to{transform:rotateX(68deg) rotateZ(360deg)}}
+.orbs .orb{will-change:transform;mix-blend-mode:screen}
+body:before{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;opacity:.22;background:repeating-linear-gradient(115deg,transparent 0 90px,#c084fc12 91px 92px,transparent 93px 180px);transform:perspective(700px) rotateX(58deg) translateY(18%);animation:ambientGrid 24s linear infinite}
+@keyframes ambientGrid{to{background-position:0 360px;transform:perspective(700px) rotateX(58deg) translateY(20%) translateX(-3%)}}
+.course-card{min-height:360px}
+.course-tag{display:inline-flex;align-self:flex-start;margin-top:14px;padding:5px 12px;border:1px solid #c084fc55;border-radius:99px;color:#e9d5ff;font-size:12px}
+.course-card .price{margin:18px 0}
+.course-card .course-join{margin-top:auto;align-self:flex-start}
+@media(max-width:860px){.course-card{min-height:0}.course-card .course-join{width:100%}}
+@media(prefers-reduced-motion:reduce){body:before{animation:none!important}}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+<style id="rioux-v20-3-white-mauve">
+/* V20.3 WHITE + MAUVE redesign: pearlescent studio, silk-wave motion */
+:root{--bg:#fbf9ff;--green:#9b68c8;--green2:#74439e;--accent-hot:#c18bdc;--accent-soft:#eadcf5;--text:#30243a;--muted:#796d83;--glass:linear-gradient(135deg,rgba(255,255,255,.94),rgba(249,243,255,.78));--edge:rgba(145,101,177,.22);--theme-a:#9b68c8;--theme-b:#eadcf5;--theme-c:#c18bdc;--theme-d:#70448e;--theme-glow:rgba(155,104,200,.22)}
+html,body{background:#fbf9ff!important;color:#30243a!important}
+body{background-image:radial-gradient(ellipse at 10% 12%,#eadcf5 0,transparent 34%),radial-gradient(ellipse at 88% 48%,#f4eafa 0,transparent 36%),linear-gradient(135deg,#fff 0%,#fbf8ff 48%,#f4edf9 100%)!important;background-size:180% 180%;animation:pearlCanvas 24s ease-in-out infinite alternate!important}
+@keyframes pearlCanvas{0%{background-position:0% 0%}50%{background-position:70% 35%}100%{background-position:100% 100%}}
+.orbs{opacity:.58}.orb{filter:blur(86px);opacity:.2!important}.o1{background:#c9a8df!important}.o2{background:#eee2f7!important}.o3{background:#d8c0e9!important}
+.glass,.card,.tool-card,.stat,.info,.portal-item,.portal-stat,.spec{background:rgba(255,255,255,.78)!important;border-color:#ddcce9!important;color:#30243a!important;box-shadow:0 18px 55px rgba(91,58,115,.10),inset 0 1px 0 #fff!important;backdrop-filter:blur(22px) saturate(145%)}
+nav,.tabbar{background:rgba(255,255,255,.86)!important;border:1px solid #e6d9ef!important;box-shadow:0 12px 36px #74528b18!important;color:#30243a!important}
+.links a,.tabbar a,.seg button,.line,.social .soc,label{color:#51445d!important}
+.lead,.sub,.card p,.tool-card p,.stat span,.info p,.note,.map-top small,.map-note,.foot,.hint,.spec span{color:#796d83!important}
+h1,h2,h3,h4,strong,.brand,.price,.stat b,.info h3,.section .head{color:#392a45}
+h1 em,.brand span,.price,.stat b,.ico,.service-tools>span{background:linear-gradient(110deg,#76508f,#bd91d5,#8d62ac,#d5b8e5);background-size:240% 240%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:silkInk 8s ease-in-out infinite alternate}
+@keyframes silkInk{to{background-position:100% 50%;filter:drop-shadow(0 5px 12px #b994d455)}}
+.btn:not(.ghost),.seg button.on,.controls button.active,.action.primary{background:linear-gradient(115deg,#76508f,#a77bc0,#d6bee5)!important;color:#fff!important;box-shadow:0 10px 26px #9b68c833!important}
+.btn.ghost,.clear-search,.map-mode,.controls button,.action,.rioux-motion-toggle{background:#fff!important;color:#604873!important;border:1px solid #dfcce9!important}
+input,select,textarea{background:#fff!important;color:#392a45!important;border:1px solid #dfcce9!important;box-shadow:inset 0 1px 3px #6d4c8010!important}input::placeholder,textarea::placeholder{color:#a093aa!important}select option{background:#fff;color:#392a45}
+.float-tag{background:#fff!important;color:#674a7a!important;border:1px solid #dfcce9!important;box-shadow:0 12px 35px #75518b20!important}
+#introLoader{background:radial-gradient(ellipse at center,#fff 0%,#f4eafa 56%,#e8d9f1 100%)!important;color:#392a45!important}#introLoader small{color:#806a91!important}.loader-word{color:#392a45!important}.loader-line{background:#e8d9f1!important}.loader-line i{background:linear-gradient(90deg,#8e65aa,#fff,#c5a4da)!important}
+.assistant-panel{background:rgba(255,255,255,.97)!important;color:#392a45!important;border-color:#dfcce9!important;box-shadow:0 18px 70px #75518b25!important}.assistant-head strong,.assistant-msg{color:#51405f!important}.assistant-msg{background:#f4edf8!important}
+#riouxThemeToggle{background:linear-gradient(115deg,#76508f,#b18ac8)!important;color:#fff!important;border-color:#dfcce9!important}#riouxThemePanel{background:#fffF!important;border-color:#dfcce9!important;box-shadow:0 18px 60px #75518b25!important}#riouxThemePanel strong{color:#392a45!important}#riouxThemePanel small{color:#796d83!important}
+#scrollProgress{background:#76508f18!important}#scrollProgress i{background:linear-gradient(90deg,#76508f,#d6bee5,#9b68c8)!important;box-shadow:0 0 14px #b18ac8!important}
+#fxCanvas{opacity:.16!important}body:after{opacity:.025!important;mix-blend-mode:multiply!important}
+.stage:before,.stage:after{border-color:#b18ac855!important;filter:drop-shadow(0 0 18px #b18ac855)!important}
+.card:after,.tool-card:after{background:linear-gradient(120deg,transparent 15%,#b18ac833 48%,transparent 72%)!important}
+.section .head h2:after{background:linear-gradient(90deg,#76508f,#d6bee5)!important;box-shadow:0 0 15px #b18ac855!important}
+.orbs:after{content:"";position:absolute;inset:-30%;pointer-events:none;background:conic-gradient(from 0deg at 50% 50%,transparent,#c7a5dc18,transparent,#eadcf544,transparent);filter:blur(50px);animation:silkVeil 32s linear infinite}
+@keyframes silkVeil{to{transform:rotate(360deg) scale(1.1)}}
+.reveal{transition:opacity .95s ease,transform 1s cubic-bezier(.16,1,.3,1),filter .95s ease!important}.logo-card{animation:pearlFloat 8s ease-in-out infinite!important}@keyframes pearlFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(1.5deg)}}
+
+</style>
+<style>
+
+/* Motion-only polish: keep the existing palette, layout and components intact */
+@keyframes riouxExistingGradientFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes riouxSoftGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(168,85,247,0))}50%{filter:drop-shadow(0 0 13px rgba(168,85,247,.22))}}
+.btn:not(.ghost),.playground-controls button.active,.assistant-form button,.section .head h2:after{
+ background-size:220% 220%!important;
+ animation:riouxExistingGradientFlow 9s ease-in-out infinite!important;
+}
+.brand span,.hero h1,.section .head h2,.stat b{
+ background-size:220% 220%!important;
+ animation:riouxExistingGradientFlow 11s ease-in-out infinite!important;
+}
+.glass,.card,.service-card,.work-card{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.glass:hover,.card:hover,.service-card:hover,.work-card:hover{box-shadow:0 18px 42px rgba(120,72,150,.15)!important}
+.logo-card{animation:pearlFloat 8s ease-in-out infinite,riouxSoftGlow 7s ease-in-out infinite!important}
+@media(prefers-reduced-motion:reduce){.btn:not(.ghost),.playground-controls button.active,.assistant-form button,.section .head h2:after,.brand span,.hero h1,.section .head h2,.stat b,.logo-card{animation:none!important}}
+
+</style>
+<style id="rioux-v20-5-cinematic-3d">
+/* RIOUX V20.5 — cinematic dark violet + interactive 3D */
+:root{--bg:#05020b;--text:#f8f5ff;--muted:#b8acc8;--theme-a:#a855f7;--theme-b:#d8b4fe;--theme-c:#e879f9;--theme-d:#4c1d95;--theme-glow:rgba(168,85,247,.38);--glass:linear-gradient(135deg,rgba(42,25,62,.82),rgba(14,8,24,.72));--edge:rgba(216,180,254,.25)}
+html,body{background:#05020b!important;color:#f8f5ff!important}
+body{background-image:radial-gradient(ellipse at 86% 5%,rgba(126,34,206,.38),transparent 32%),radial-gradient(ellipse at 7% 44%,rgba(88,28,135,.34),transparent 34%),radial-gradient(ellipse at 65% 100%,rgba(112,26,117,.18),transparent 35%),linear-gradient(145deg,#05020b 0%,#090312 48%,#05020b 100%)!important;background-size:180% 180%;animation:riouxNightFlow 24s ease-in-out infinite alternate!important;perspective:1400px}
+@keyframes riouxNightFlow{0%{background-position:0 0}100%{background-position:100% 100%}}
+.orbs{opacity:.9!important}.orb{filter:blur(90px)!important;opacity:.42!important}.o1{background:#7e22ce!important}.o2{background:#4c1d95!important}.o3{background:#c026d3!important}
+.glass,.card,.tool-card,.stat,.info,.portal-item,.portal-stat,.spec,.service-card,.feature,.price-card{background:linear-gradient(145deg,rgba(42,25,62,.84),rgba(13,8,23,.82))!important;border:1px solid rgba(216,180,254,.25)!important;color:#f8f5ff!important;box-shadow:0 24px 65px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12),0 0 28px rgba(126,34,206,.10)!important;backdrop-filter:blur(22px) saturate(145%)}
+nav,.tabbar,header.top{background:rgba(10,5,18,.84)!important;border-color:#a855f744!important;color:#fff!important;backdrop-filter:blur(22px)}
+h1,h2,h3,h4,strong,.brand,.section .head{color:#fbf8ff!important}.lead,.sub,.card p,.tool-card p,.stat span,.info p,.note,.foot,.hint,.spec span,.muted{color:#c0b2ce!important}
+h1 em,.brand span,.price,.stat b,.ico,.service-tools>span{background:linear-gradient(100deg,#fff,#d8b4fe 35%,#a855f7 65%,#f0abfc);background-size:240% 240%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:riouxNeonText 7s ease-in-out infinite alternate}
+@keyframes riouxNeonText{to{background-position:100% 50%;filter:drop-shadow(0 0 12px #a855f766)}}
+.btn:not(.ghost),.seg button.on,.controls button.active,.action.primary{background:linear-gradient(115deg,#6d28d9,#a855f7,#c026d3)!important;color:#fff!important;border:1px solid #d8b4fe66!important;box-shadow:0 10px 30px #7e22ce55,0 0 22px #a855f733!important}
+.btn.ghost,.clear-search,.map-mode,.controls button,.action,.rioux-motion-toggle{background:#1a1027!important;color:#eadcff!important;border:1px solid #c084fc55!important}
+input,select,textarea{background:#10091b!important;color:#fff!important;border:1px solid #a855f755!important}input::placeholder,textarea::placeholder{color:#a99ab8!important}
+.float-tag{background:#160d22!important;color:#f2e7ff!important;border:1px solid #c084fc66!important;box-shadow:0 12px 35px #0008,0 0 22px #9333ea33!important}
+#introLoader{background:radial-gradient(ellipse at center,#1a0d2b,#05020b 75%)!important;color:#fff!important}#introLoader small,.loader-word{color:#f8f5ff!important}
+#riouxThemePanel{background:#10091bf5!important;border-color:#c084fc66!important}#riouxThemePanel strong{color:#fff!important}#riouxThemePanel small{color:#c0b2ce!important}
+/* Perspective cards */
+.card,.tool-card,.glass,.info,.stat,.portal-item,.portal-stat,.spec,.service-card,.feature,.price-card{transform-style:preserve-3d;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s!important;will-change:transform}
+.card:hover,.tool-card:hover,.glass:hover,.info:hover,.stat:hover,.portal-item:hover,.portal-stat:hover,.spec:hover,.service-card:hover,.feature:hover,.price-card:hover{border-color:#d8b4fe99!important;box-shadow:0 28px 70px #0009,0 0 36px #9333ea33,inset 0 1px 0 #fff2!important}
+.card:after,.tool-card:after{background:linear-gradient(115deg,transparent 18%,#d8b4fe22 48%,transparent 78%)!important}
+#fxCanvas{opacity:.38!important}body:after{opacity:.05!important;mix-blend-mode:screen!important}
+@media(max-width:700px){.card,.tool-card,.glass,.info,.stat,.portal-item,.portal-stat,.spec,.service-card,.feature,.price-card{transform:none!important;will-change:auto}}
+@media(prefers-reduced-motion:reduce){body{animation:none!important}.card,.tool-card,.glass,.info,.stat,.portal-item,.portal-stat,.spec,.service-card,.feature,.price-card{transition:none!important;transform:none!important}}
+</style>
+<style id="rioux-smooth-motion-v206">
+:root{--motion-speed:42s}
+html{scroll-behavior:smooth}
+body{animation:riouxSoftAmbient 48s ease-in-out infinite alternate!important;background-size:140% 140%!important}
+@keyframes riouxSoftAmbient{from{background-position:45% 40%}to{background-position:55% 60%}}
+.orbs:after{display:none!important}
+.orb{will-change:opacity;filter:blur(90px)!important;animation-duration:52s!important;opacity:.2!important}
+.o1{animation-name:riouxSoftOrbA!important}.o2{animation-name:riouxSoftOrbB!important}.o3{animation-name:riouxSoftOrbC!important}
+@keyframes riouxSoftOrbA{0%,100%{opacity:.16}50%{opacity:.25}}
+@keyframes riouxSoftOrbB{0%,100%{opacity:.13}50%{opacity:.22}}
+@keyframes riouxSoftOrbC{0%,100%{opacity:.12}50%{opacity:.2}}
+h1 em,.price,.stat b,.brand span,.ico,.service-tools>span{animation:none!important;background-size:100% 100%!important}
+.btn:not(.ghost),.pill,.seg button.on{animation:none!important;background-size:100% 100%!important;transition:transform .22s ease,filter .22s ease,box-shadow .22s ease!important}
+.btn:not(.ghost):hover,.playground-controls button:hover,.assistant-form button:hover{transform:translateY(-1px)!important}
+.glass,.card,.tool-card,.portal-item,.portal-stat,.stat,.feature,.service-card,.price-card{transform:none;transition:background-color .25s ease,border-color .25s ease,box-shadow .25s ease!important}
+.card:hover,.tool-card:hover,.portal-item:hover,.portal-stat:hover,.stat:hover{transform:translateY(-2px)!important;box-shadow:0 14px 34px #0006,0 0 18px #8b35e81a!important}
+.logo-card{animation:riouxLogoFloat 10s ease-in-out infinite!important;transition:transform .35s ease!important}
+@keyframes riouxLogoFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.reveal{transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)!important}
+.ripple{animation-duration:.55s!important}
+@media(max-width:760px){body{animation:none!important}.orb{animation:none!important}.card:hover,.tool-card:hover,.portal-item:hover,.portal-stat:hover,.stat:hover{transform:none!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<style id="rioux-v23-4-mobile-layout-and-background-fix">
+/* V23.4: remove the diagonal light/grid streak and prevent mobile hero overflow */
+body:before{content:none!important;display:none!important}
+html,body{max-width:100%;overflow-x:clip!important}
+#fxCanvas{opacity:.10!important}
+@media(max-width:860px){
+  .wrap{width:min(100% - 32px,680px)!important;margin-inline:auto!important}
+  .hero{width:100%;grid-template-columns:minmax(0,1fr)!important;gap:22px!important;padding:108px 0 48px!important;min-height:0!important}
+  .hero>div:first-child{min-width:0;width:100%}
+  .stage{width:100%;min-width:0;min-height:clamp(300px,82vw,410px)!important;display:grid;place-items:center;overflow:hidden;isolation:isolate}
+  .logo-card{width:min( min(100%, 360px), 82vw)!important;max-width:82vw!important;margin-inline:auto;transform:none!important}
+  .logo-card img{width:100%;height:auto;max-width:100%;object-fit:contain}
+  .float-tag{font-size:10px!important;padding:7px 10px!important;max-width:44%;white-space:normal!important;text-align:center}
+  .float-tag.t1{top:5%;left:2%;right:auto}
+  .float-tag.t2{bottom:5%;right:2%;left:auto}
+  .float-tag.t3{display:none!important}
+  .chip{font-size:10px!important;padding:7px 10px!important;max-width:48%;white-space:normal!important;text-align:center}
+  .chip.c1{bottom:0;left:2%;right:auto}
+  .chip.c2{top:0;right:2%;left:auto}
+  .stage:before,.stage:after{max-width:70vw;max-height:70vw}
+}
+@media(max-width:560px){
+  .wrap{width:calc(100% - 28px)!important}
+  .hero{padding-top:104px!important}
+  .stage{min-height:300px!important;margin-inline:auto}
+  .logo-card{width:min(78vw,320px)!important;max-width:78vw!important;padding:8px!important;border-radius:24px!important}
+  .logo-card img{border-radius:17px!important}
+  .float-tag.t1{top:3%;left:0}
+  .float-tag.t2{bottom:3%;right:0}
+  .chip.c1{bottom:0;left:0}
+  .chip.c2{top:0;right:0}
+  .stats{gap:8px}
+  .stat{padding:10px 13px}
+}
+</style>
+\n</head>
+<body>
+<div id="scrollProgress" aria-hidden="true"><i></i></div><canvas id="fxCanvas" aria-hidden="true"></canvas>
+<div id="introLoader" aria-label="RIOUX loading"><div class="loader-orbit"><img src="/assets/rioux-logo.webp" alt="RIOUX"><i class="loader-cube" aria-hidden="true"></i></div><div class="loader-word">RIOUX <span>DEVELOPER</span></div><div class="loader-line"><i></i></div><small>نحضّر لك تجربة رقمية مختلفة...</small></div>
+<div class="orbs"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+
+<nav class="glass">
+ <a class="brand" href="#home"><img src="assets/rioux-logo.webp" alt="RIOUX logo"><div>RIOUX <span>STUDIO</span></div></a>
+ <button class="nav-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="primaryLinks"><span></span><span></span><span></span></button>
+ <div class="links" id="primaryLinks"><a href="#services">الخدمات</a><a href="#courses">دورات التكوين</a><a href="#clientTools">أدوات العميل</a><a href="/showcase.html">3D SHOWCASE</a><a href="#playground3d">3D Playground</a><a href="#clientPortal">حساب العميل</a><a href="#about">من نحن</a><a href="#location">الموقع</a><a href="#faq">الأسئلة الشائعة</a><a href="#order">اطلب خدمة</a></div>
+ <a class="btn nav-btn" href="#order">ابدأ مشروعك</a>
+</nav>
+
+<main class="wrap">
+<section class="hero" id="home">
+ <div>
+  <div class="pill glass"><span class="dot"></span>تصميم · موشن · تطوير</div>
+  <h1>نحوّل أفكارك<br>إلى <em>واقع</em> رقمي.</h1>
+  <p class="lead">نحوّل أفكارك إلى هوية بصرية وتجارب رقمية تلفت الانتباه. تصميم، موشن، ومواقع ويب باحترافية ولمسة عصرية.</p>
+  <div class="actions"><a class="btn" href="#order">اطلب خدمتك الآن</a><a class="btn ghost" href="#services">شوف خدماتنا</a></div>
+  <div class="stats">
+   <div class="stat glass"><b>34+</b><span>خدمة تقنية وتصميم</span></div>
+   <div class="stat glass"><b>100%</b><span>اهتمام بالتفاصيل</span></div>
+   <div class="stat glass"><b>24/7</b><span>استقبال الطلبات</span></div>
+  </div>
+ </div>
+ <div class="stage">
+  <div class="logo-card glass"><img src="assets/rioux-logo.webp" alt="RIOUX logo"></div>
+  <div class="float-tag t1">✦ 3D EXPERIENCE</div><div class="float-tag t2">◈ CREATIVE MOTION</div><div class="float-tag t3">01 / RIOUX STUDIO</div>
+  <div class="chip glass c1">✦ YOUR VISION, OUR DESIGN</div>
+  <div class="chip glass c2">● متاح للطلبات</div>
+ </div>
+</section>
+
+<section class="section" id="services">
+ <div class="head"><h2>خدماتي</h2><p class="sub">مطور مواقع، مطور Discord وبوتات، ومصمم. اختار الخدمة وابعث تفاصيل مشروعك.</p></div>
+ <div class="service-tools glass"><span aria-hidden="true">⌕</span><input id="serviceSearch" type="search" placeholder="قلّب على خدمة... مثال: بوت، متجر، تصميم" aria-label="البحث عن خدمة"><button type="button" id="clearServiceSearch" class="clear-search">مسح</button></div>
+ <div class="seg glass" id="seg">
+  <span class="thumb" id="thumb"></span>
+  <button class="on" data-f="all">الكل</button><button data-f="web">مواقع</button><button data-f="discord">Discord</button><button data-f="bots">Bots</button><button data-f="design">تصميم</button>
+ </div>
+ <div class="grid" id="cards">
+  <article class="card glass" data-c="web"><div class="ico">⌘</div><h3>إنشاء موقع ويب</h3><p>مواقع عصرية وسريعة ومتجاوبة مع الهاتف والكمبيوتر.</p></article>
+  <article class="card glass" data-c="web"><div class="ico">▣</div><h3>متجر إلكتروني</h3><p>متجر لعرض المنتجات واستقبال طلبات الزبائن.</p></article>
+  <article class="card glass" data-c="web"><div class="ico">◇</div><h3>صفحة هبوط Landing Page</h3><p>صفحة مركزة للتعريف بخدمة أو منتج وتحويل الزوار إلى عملاء.</p></article>
+  <article class="card glass" data-c="web"><div class="ico">⌘</div><h3>موقع WordPress</h3><p>إنشاء وتخصيص مواقع WordPress حسب احتياجات المشروع.</p></article>
+  <article class="card glass" data-c="web"><div class="ico">⚙</div><h3>صيانة وإصلاح المواقع</h3><p>إصلاح الأخطاء وتحديث الصفحات والخصائص.</p></article>
+  <article class="card glass" data-c="web"><div class="ico">↗</div><h3>نشر الموقع وربط الدومين</h3><p>إعداد الاستضافة والنطاق ونشر الموقع على الإنترنت.</p></article>
+  <article class="card glass" data-c="web"><div class="ico">▤</div><h3>تحسين سرعة الموقع</h3><p>تحسين الأداء وتجربة التصفح على الهاتف والكمبيوتر.</p></article>
+  <article class="card glass" data-c="web"><div class="ico">⌕</div><h3>تهيئة SEO أساسية</h3><p>تنظيم الصفحات والعناوين والبيانات الأساسية لمحركات البحث.</p></article>
+  <article class="card glass" data-c="web"><div class="ico">▣</div><h3>موقع حجز ومواعيد</h3><p>واجهة لاستقبال الحجوزات وتنظيم طلبات العملاء.</p></article>
+  <article class="card glass" data-c="web"><div class="ico">✉</div><h3>صفحة تواصل ونماذج</h3><p>نماذج اتصال وطلبات مصممة لتسهيل التواصل مع العملاء.</p></article>
+  <article class="card glass" data-c="discord"><div class="ico">◈</div><h3>إنشاء سيرفر Discord</h3><p>إعداد سيرفر منظم مع الرتب والقنوات والصلاحيات.</p></article>
+  <article class="card glass" data-c="discord"><div class="ico">⚙</div><h3>تنظيم وإعداد Discord</h3><p>ترتيب الأقسام والقنوات والرتب ونظام الصلاحيات.</p></article>
+  <article class="card glass" data-c="discord"><div class="ico">♜</div><h3>نظام Tickets</h3><p>إنشاء نظام تذاكر للدعم والشكاوى والشراكات.</p></article>
+  <article class="card glass" data-c="discord"><div class="ico">♧</div><h3>إعداد الحماية والإشراف</h3><p>إعداد AutoMod وأنظمة الحماية ومكافحة السبام.</p></article>
+  <article class="card glass" data-c="discord"><div class="ico">✦</div><h3>إعداد Bots داخل السيرفر</h3><p>إضافة وضبط البوتات والأوامر والرسائل التلقائية.</p></article>
+  <article class="card glass" data-c="discord"><div class="ico">▣</div><h3>نسخ وتنظيم إعدادات السيرفر</h3><p>المساعدة في إعداد قوالب وتنظيم هيكلة السيرفر.</p></article>
+  <article class="card glass" data-c="bots"><div class="ico">🤖</div><h3>تطوير Discord Bot</h3><p>برمجة بوت مخصص حسب فكرة واحتياجات السيرفر.</p></article>
+  <article class="card glass" data-c="bots"><div class="ico">⌘</div><h3>أوامر Slash مخصصة</h3><p>إنشاء أوامر Slash تفاعلية وإدارية.</p></article>
+  <article class="card glass" data-c="bots"><div class="ico">🎫</div><h3>بوت Tickets مخصص</h3><p>بوت تذاكر مع تحكم في الفتح والإغلاق والسجلات.</p></article>
+  <article class="card glass" data-c="bots"><div class="ico">🛡</div><h3>بوت Moderation</h3><p>أوامر إدارة وتحذير وكتم وحظر وسجلات.</p></article>
+  <article class="card glass" data-c="bots"><div class="ico">📊</div><h3>بوت إحصائيات وسجلات</h3><p>تسجيل الأحداث وعرض إحصائيات السيرفر.</p></article>
+  <article class="card glass" data-c="bots"><div class="ico">🔗</div><h3>ربط API وخدمات خارجية</h3><p>ربط البوت بخدمات وواجهات API عند الحاجة.</p></article>
+  <article class="card glass" data-c="bots"><div class="ico">⚙</div><h3>استضافة وتشغيل البوت</h3><p>إعداد تشغيل البوت ومتابعة أخطاء الإعداد.</p></article>
+  <article class="card glass" data-c="design"><div class="ico">✦</div><h3>تصميم شعار</h3><p>شعار احترافي وفريد يعكس شخصية علامتك التجارية.</p></article>
+  <article class="card glass" data-c="design"><div class="ico">◈</div><h3>هوية بصرية متكاملة</h3><p>اختيار الألوان والخطوط والعناصر البصرية لعلامتك.</p></article>
+  <article class="card glass" data-c="design"><div class="ico">▧</div><h3>تصميم غرافيك</h3><p>تصاميم إعلانية ومواد بصرية لمختلف الاستخدامات.</p></article>
+  <article class="card glass" data-c="design"><div class="ico">✧</div><h3>تصميم واجهات UI/UX</h3><p>واجهات واضحة وسهلة الاستخدام للمواقع والتطبيقات.</p></article>
+  <article class="card glass" data-c="design"><div class="ico">▤</div><h3>منشورات السوشيال ميديا</h3><p>تصاميم منشورات وقصص متناسقة مع هوية مشروعك.</p></article>
+  <article class="card glass" data-c="design"><div class="ico">✺</div><h3>بطاقات أعمال</h3><p>بطاقات شخصية وتجارية للطباعة أو المشاركة الرقمية.</p></article>
+  <article class="card glass" data-c="design"><div class="ico">▧</div><h3>أغلفة وبنرات</h3><p>أغلفة صفحات وبنرات للمواقع والمنصات الاجتماعية.</p></article>
+  <article class="card glass" data-c="design"><div class="ico">◇</div><h3>تصميم إعلانات</h3><p>تصاميم إعلانية رقمية للتعريف بخدماتك ومنتجاتك.</p></article>
+  <article class="card glass" data-c="design"><div class="ico">▣</div><h3>كتالوج منتجات</h3><p>كتالوج رقمي منظم لعرض المنتجات والخدمات.</p></article>
+  <article class="card glass" data-c="design"><div class="ico">✧</div><h3>عروض تقديمية</h3><p>شرائح منظمة لعرض مشروع أو فكرة أو خدمة.</p></article>
+  <article class="card glass" data-c="design"><div class="ico">✦</div><h3>إعادة تصميم الهوية</h3><p>تحديث الهوية البصرية مع الحفاظ على روح العلامة.</p></article>
+ </div>
+</section>
+
+
+<section class="section" id="clientTools">
+ <div class="head"><h2>أدوات تساعدك</h2><p class="sub">حضّر فكرتك قبل الطلب، وتابع التفاصيل بطريقة أسهل.</p></div>
+ <div class="tool-grid">
+  <article class="card glass tool-card"><div class="ico">✍</div><h3>حضّر وصف مشروعك</h3><p>جاوب على الأسئلة التالية ونجهز لك رسالة مرتبة تبعثها مباشرة.</p>
+   <div class="brief-form">
+    <div class="field"><label for="briefType">نوع المشروع</label><select id="briefType"><option>موقع ويب</option><option>متجر إلكتروني</option><option>Discord Bot / Server</option><option>تصميم وهوية بصرية</option><option>مشروع مخصص</option></select></div>
+    <div class="field"><label for="briefGoal">الهدف من المشروع</label><input id="briefGoal" placeholder="مثلاً: تنظيم الطلبات أو إطلاق مجتمع"></div>
+    <div class="field full"><label for="briefFeatures">الخصائص المطلوبة</label><textarea id="briefFeatures" rows="3" placeholder="اكتب أهم الخصائص اللي تحتاجها..."></textarea></div>
+    <div class="field"><label for="briefDeadline">المدة المتوقعة</label><select id="briefDeadline"><option>ما عنديش مدة محددة</option><option>مستعجل</option><option>خلال أسبوع</option><option>خلال شهر</option></select></div>
+    <div class="field"><label for="briefBudget">الميزانية</label><select id="briefBudget"><option>نحتاج عرض سعر</option><option>أقل من 10,000 دج</option><option>10,000 - 30,000 دج</option><option>30,000 - 60,000 دج</option><option>أكثر من 60,000 دج</option></select></div>
+    <div class="field full"><button class="btn" type="button" id="makeBrief">إنشاء وصف المشروع</button></div>
+   </div>
+   <div class="brief-result" id="briefResult" aria-live="polite">الوصف اللي تنشئه يظهر هنا.</div><button class="btn ghost" type="button" id="copyBrief" style="margin-top:12px">نسخ الوصف</button>
+  </article>
+  <article class="card glass tool-card"><div class="ico">☑</div><h3>قائمة قبل إرسال الطلب</h3><p>كلما كانت التفاصيل واضحة، نقدروا نفهموا احتياجك بشكل أفضل.</p>
+   <div class="checklist"><label><input type="checkbox"> حددت الهدف من المشروع</label><label><input type="checkbox"> اخترت الخدمات أو الخصائص المهمة</label><label><input type="checkbox"> حضرت أمثلة أو روابط مرجعية (إن وجدت)</label><label><input type="checkbox"> فكرت في الميزانية والمدة</label><label><input type="checkbox"> كتبت طريقة التواصل المناسبة</label></div>
+  </article>
+  <article class="card glass tool-card"><div class="ico">⌁</div><h3>متابعة ودعم</h3><p>عندك طلب سابق أو تحتاج مساعدة؟ استعمل الأدوات المخصصة بدل ما تعاود تشرح كل شيء.</p><div class="actions"><a class="btn" href="#tracking">تتبع طلبي</a><a class="btn ghost" href="#support">افتح تذكرة دعم</a></div><p class="note">احتفظ برقم التتبع الذي يظهر بعد إرسال الطلب.</p></article>
+ </div>
+</section>
+
+
+
+<section class="section" id="playground3d"><div class="head"><h2>3D Interactive Playground</h2><p class="sub">جرّب المجسم التفاعلي: حرّك الماوس حوله، بدّل النمط، وشاهد الحركة السينمائية.</p></div><div class="glass playground-shell"><div class="playground-stage" id="playgroundStage"><div class="playground-object" id="playgroundObject"><div class="playground-core"></div><div class="playground-ring"></div><div class="playground-ring r2"></div><div class="playground-ring r3"></div><i class="playground-dot"></i></div></div><p class="playground-caption" id="playgroundCaption">NEBULA CORE · LIVE 3D INTERACTION</p><div class="playground-controls"><button type="button" class="active" data-shape="nebula">Nebula</button><button type="button" data-shape="orbit">Orbit</button><button type="button" data-shape="pulse">Pulse</button><button type="button" id="playgroundMotion">إيقاف الحركة</button></div></div></section>
+
+<section class="section"><div class="glass" style="padding:26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap"><div><span class="eyebrow">NEXT DIMENSION</span><h2 style="margin:8px 0">اكتشف عالم RIOUX ثلاثي الأبعاد</h2><p class="sub" style="margin:0">مجسمات تفاعلية، حركة بالماوس، أوضاع سينمائية وتأثيرات ضوئية.</p></div><a class="btn" href="/showcase.html">افتح 3D SHOWCASE ↗</a></div></section>\n\n<section class="section" id="clientPortal">
+ <div class="head"><h2>مساحة العميل · Client Dashboard</h2><p class="sub">حسابك الخاص لمتابعة الطلبات والفواتير وإشعارات الدفع.</p></div>
+ <div class="glass portal-wrap" style="max-width:920px">
+  <div id="portalAuth">
+   <div class="portal-auth">
+    <form id="clientLogin"><h3>تسجيل الدخول</h3><div class="field"><label for="clientLoginEmail">البريد الإلكتروني</label><input id="clientLoginEmail" type="email" required autocomplete="email"></div><div class="field"><label for="clientLoginPass">كلمة المرور</label><input id="clientLoginPass" type="password" required autocomplete="current-password"></div><button class="btn" type="submit">دخول إلى حسابي</button><p class="note" id="clientLoginMsg"></p></form>
+    <form id="clientRegister"><h3>إنشاء حساب جديد</h3><div class="field"><label for="clientRegName">الاسم الكامل</label><input id="clientRegName" required autocomplete="name"></div><div class="field"><label for="clientRegEmail">البريد الإلكتروني</label><input id="clientRegEmail" type="email" required autocomplete="email"></div><div class="field"><label for="clientRegPass">كلمة المرور (8 أحرف على الأقل)</label><input id="clientRegPass" type="password" minlength="8" required autocomplete="new-password"></div><button class="btn" type="submit">إنشاء حساب</button><p class="note" id="clientRegisterMsg"></p></form>
+   </div>
+  </div>
+  <div class="portal-dashboard" id="portalDashboard">
+   <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h3 id="portalWelcome">مرحباً</h3><p class="note" id="portalEmail"></p></div><button type="button" class="btn ghost" id="clientLogout">تسجيل الخروج</button></div>
+   <div class="portal-stats"><div class="portal-stat">طلباتي<b id="portalOrderCount">0</b></div><div class="portal-stat">فواتيري<b id="portalInvoiceCount">0</b></div><div class="portal-stat">إشعارات الدفع<b id="portalPaymentCount">0</b></div></div>
+   <h3>طلباتي</h3><div class="portal-list" id="portalOrders"></div><div class="portal-card"><h3>مشاريعي</h3><div id="portalProjects"><p class="note">لا توجد مشاريع مرتبطة بحسابك.</p></div></div>
+   <h3 style="margin-top:24px">مركز الدفع والفواتير</h3><p class="note">هذا المركز يسجل إشعارات التحويل اليدوي فقط. لا يتم تحصيل أموال أو تخزين بيانات البطاقات هنا؛ تأكيد الدفع يتم من الإدارة بعد التحقق.</p><div class="portal-list" id="portalInvoices"></div>
+   <h3 style="margin-top:24px">سجل إشعارات الدفع</h3><div class="portal-list" id="portalPayments"></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="courses">
+ <div class="head"><h2>دورات التكوين</h2><p class="sub">تعلم التطوير خطوة بخطوة مع تطبيقات عملية ومرافقة أثناء التكوين.</p></div>
+ <div class="grid course-grid">
+  <article class="card glass course-card"><div class="ico">⌘</div><span class="course-tag">تطوير الويب</span><h3>دورة تطوير مواقع الويب</h3><p>أساسيات HTML وCSS وJavaScript، بناء صفحات متجاوبة، تنظيم المشروع ونشر الموقع.</p><div class="price">5,000 <small>دج</small></div><a class="btn course-join" href="/course-register.html?course=%D8%AF%D9%88%D8%B1%D8%A9%20%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20%D9%85%D9%88%D8%A7%D9%82%D8%B9%20%D8%A7%D9%84%D9%88%D9%8A%D8%A8&price=5000">سجّل في الدورة</a></article>
+  <article class="card glass course-card"><div class="ico">🤖</div><span class="course-tag">تطوير البوتات</span><h3>دورة تطوير Discord Bots</h3><p>بناء بوت Discord، أوامر Slash، التفاعلات، الصلاحيات وتنظيم ملفات المشروع.</p><div class="price">2,000 <small>دج</small></div><a class="btn course-join" href="/course-register.html?course=%D8%AF%D9%88%D8%B1%D8%A9%20%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20Discord%20Bots&price=2000">سجّل في الدورة</a></article>
+  <article class="card glass course-card"><div class="ico">◈</div><span class="course-tag">إدارة وتطوير Discord</span><h3>دورة تطوير Discord</h3><p>إنشاء سيرفر احترافي، الرتب والقنوات والصلاحيات، الحماية، Tickets وإعدادات المجتمع.</p><div class="price">2,000 <small>دج</small></div><a class="btn course-join" href="/course-register.html?course=%D8%AF%D9%88%D8%B1%D8%A9%20%D8%AA%D8%B7%D9%88%D9%8A%D8%B1%20Discord&price=2000">سجّل في الدورة</a></article>
+ </div>
+ <p class="note">الأسعار بالدينار الجزائري. تفاصيل البرنامج، مدة التكوين وطريقة المتابعة يتم تأكيدها قبل التسجيل.</p>
+</section>
+<section class="section" id="publicPricing"><div class="head"><h2>الأسعار والخدمات</h2><p class="sub">أسعار استرشادية قابلة للتحديث.</p></div><div class="grid" id="publicPrices"><p class="sub">تواصل معنا للحصول على عرض سعر.</p></div></section>
+<section class="section" id="about">
+ <div class="head"><h2>لماذا RIOUX؟</h2><p class="sub">نرافق فكرتك من أول تصور حتى تسليم العمل، مع اهتمام بالتفاصيل وتجربة استعمال مريحة.</p></div>
+ <div class="grid">
+  <article class="card glass"><div class="ico">✦</div><h3>تصميم حسب هويتك</h3><p>نختار لكل مشروع أسلوباً بصرياً مناسباً له.</p></article>
+  <article class="card glass"><div class="ico">◷</div><h3>تواصل واضح</h3><p>نتابع معك التفاصيل والتعديلات المتفق عليها.</p></article>
+  <article class="card glass"><div class="ico">▣</div><h3>متوافق مع الهاتف</h3><p>نهتم بأن تظهر المواقع بشكل جيد على الهاتف والكمبيوتر.</p></article>
+ </div>
+</section>
+
+<section class="section" id="location">
+ <div class="head"><h2>موقع RIOUX في الجزائر</h2><p class="sub">نخدم من وهران، الجزائر. العلامة تقريبية على مستوى المدينة فقط، وليست عنوان السكن.</p></div>
+ <div class="map-shell glass">
+  <div class="map-top"><div><strong>🇩🇿 الجزائر · وهران</strong><small>Oran, Algeria — موقع المدينة التقريبي</small></div><button type="button" id="mapMode" class="map-mode" aria-pressed="false">عرض 3D</button></div>
+  <div id="algeriaMap" role="application" aria-label="خريطة الجزائر مع علامة تقريبية لمدينة وهران"></div>
+  <p class="map-note">📍 وهران — نقطة وسط المدينة تقريبية لحماية الخصوصية. لا يتم عرض موقع المنزل أو تتبع موقعك.</p>
+ </div>
+</section>
+<section class="section" id="steps">
+ <div class="head"><h2>مراحل العمل</h2><p class="sub">من الفكرة إلى التسليم، بخطوات بسيطة وواضحة.</p></div>
+ <div class="grid">
+  <article class="card glass"><div class="ico">01</div><h3>ابعث فكرتك</h3><p>اشرح لنا المشروع والهدف والجمهور الذي تريد الوصول إليه.</p></article>
+  <article class="card glass"><div class="ico">02</div><h3>تحديد التفاصيل</h3><p>نتفق على نطاق العمل والمدة والتفاصيل قبل الانطلاق.</p></article>
+  <article class="card glass"><div class="ico">03</div><h3>التنفيذ</h3><p>نبدأ في تنفيذ العمل ونشاركك التقدم عند الحاجة.</p></article>
+  <article class="card glass"><div class="ico">04</div><h3>التسليم</h3><p>نراجع النتيجة ونسلّم الملفات أو الموقع حسب الاتفاق.</p></article>
+ </div>
+</section>
+<section class="section" id="faq">
+ <div class="head"><h2>أسئلة شائعة</h2><p class="sub">إجابات سريعة قبل إرسال طلبك.</p></div>
+ <div class="grid">
+  <article class="card glass"><h3>كيف نطلب خدمة؟</h3><p>عمّر الاستمارة واضغط إرسال عبر WhatsApp لإرسال تفاصيل طلبك.</p></article>
+  <article class="card glass"><h3>هل يمكن طلب خدمة مخصصة؟</h3><p>نعم، اختار «خدمة أخرى» واشرح فكرتك بالتفصيل.</p></article>
+  <article class="card glass"><h3>كيف يتم تحديد التكلفة والمدة؟</h3><p>بعد معرفة متطلبات المشروع وحجمه، نتواصل معك لتأكيد التفاصيل قبل البدء.</p></article>
+ </div>
+</section>
+
+<section class="section" id="support">
+ <div class="head"><h2>الدعم والمساعدة</h2><p class="sub">ابعث استفسارك أو افتح تذكرة دعم، وسيتم حفظها لمتابعتها.</p></div>
+ <div class="glass" style="max-width:760px">
+  <form id="ticketForm">
+   <div class="field"><label for="ticketName">الاسم</label><input id="ticketName" required></div>
+   <div class="field"><label for="ticketEmail">البريد الإلكتروني</label><input id="ticketEmail" type="email" required></div>
+   <div class="field full"><label for="ticketSubject">الموضوع</label><input id="ticketSubject" required></div>
+   <div class="field full"><label for="ticketMessage">رسالتك</label><textarea id="ticketMessage" required></textarea></div>
+   <button class="btn" type="submit">إرسال تذكرة الدعم</button>
+  </form><p id="ticketResult" class="note" style="padding:0 24px 18px"></p>
+ </div>
+</section>
+\n<section class="section" id="tracking">
+ <div class="head"><h2>تتبّع طلبك</h2><p class="sub">أدخل رقم الطلب الذي استلمته لمعرفة آخر تحديث.</p></div>
+ <div class="glass" style="max-width:700px;padding:24px">
+  <form id="trackForm" style="padding:0">
+   <div class="field full"><label for="trackCode">رقم الطلب</label><input id="trackCode" required placeholder="RX-XXXXXXXX"></div>
+   <button class="btn" type="submit">عرض حالة الطلب</button>
+  </form><p id="trackOutput" class="note" aria-live="polite"></p>
+ </div>
+</section>
+<section class="section" id="order">
+ <div class="head"><h2>اطلب خدمتك</h2></div>
+ <div class="order">
+  <div class="info glass"><h3>عندك مشروع؟</h3><p>عمّر معلوماتك وتفاصيل الخدمة. كي تضغط إرسال، يفتح WhatsApp برسالة جاهزة فيها كامل الطلب باش تبعثها مباشرة.</p>
+   <div class="line"><i>✓</i>رد سريع على طلبك</div><div class="line"><i>✓</i>حلول حسب احتياج مشروعك</div><div class="line"><i>✓</i>تواصل مباشر عبر WhatsApp</div><p class="sub" dir="ltr">riouxsf@gmail.com</p><div class="social">
+<a class="soc glass" href="https://wa.me/213551313599" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">✆ <span>WhatsApp</span></a>
+<a class="soc glass" href="mailto:riouxsf@gmail.com" aria-label="Email">✉ <span>Email</span></a>
+<a class="soc glass" href="https://www.instagram.com/benabdeselem_saif_addin/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎ <span>Instagram</span></a>
+</div></div>
+  <div class="glass">
+   <form id="orderForm">
+    <div class="field"><label for="name">الاسم</label><input id="name" required autocomplete="name" placeholder="اسمك الكامل"></div>
+    <div class="field"><label for="phone">رقم هاتفك</label><input id="phone" required type="tel" autocomplete="tel" placeholder="05 XX XX XX XX"></div>
+    <div class="field full"><label for="orderEmail">البريد الإلكتروني (لربط الطلب بحسابك)</label><input id="orderEmail" type="email" autocomplete="email" placeholder="name@example.com"></div>
+    <div class="field"><label for="service">الخدمة المطلوبة</label><select id="service" required><option value="">اختار الخدمة</option><option>إنشاء موقع ويب</option><option>متجر إلكتروني</option><option>صفحة هبوط Landing Page</option><option>موقع WordPress</option><option>صيانة وإصلاح المواقع</option><option>نشر الموقع وربط الدومين</option><option>تحسين سرعة الموقع</option><option>تهيئة SEO أساسية</option><option>موقع حجز ومواعيد</option><option>صفحة تواصل ونماذج</option><option>إنشاء سيرفر Discord</option><option>تنظيم وإعداد Discord</option><option>نظام Tickets</option><option>إعداد الحماية والإشراف</option><option>إعداد Bots داخل السيرفر</option><option>نسخ وتنظيم إعدادات السيرفر</option><option>تطوير Discord Bot</option><option>أوامر Slash مخصصة</option><option>بوت Tickets مخصص</option><option>بوت Moderation</option><option>بوت إحصائيات وسجلات</option><option>ربط API وخدمات خارجية</option><option>استضافة وتشغيل البوت</option><option>تصميم شعار</option><option>هوية بصرية متكاملة</option><option>تصميم غرافيك</option><option>تصميم واجهات UI/UX</option><option>منشورات السوشيال ميديا</option><option>بطاقات أعمال</option><option>أغلفة وبنرات</option><option>تصميم إعلانات</option><option>كتالوج منتجات</option><option>عروض تقديمية</option><option>إعادة تصميم الهوية</option><option>خدمة أخرى</option></select></div>
+    <div class="field"><label for="budget">الميزانية التقريبية</label><select id="budget"><option value="">غير محددة</option><option>أقل من 10,000 دج</option><option>10,000 - 30,000 دج</option><option>30,000 - 60,000 دج</option><option>أكثر من 60,000 دج</option><option>أحتاج عرض سعر مخصص</option></select></div>
+    <div class="field full"><label for="details">تفاصيل المشروع</label><textarea id="details" placeholder="اشرحلنا واش حاب بالضبط..."></textarea></div>
+    <button class="btn" type="submit">إرسال الطلب عبر WhatsApp</button>
+   </form>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer><div class="wrap foot"><span>© 2026 RIOUX STUDIO</span><div class="social">
+<a class="soc glass" href="https://wa.me/213551313599" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">✆ <span>WhatsApp</span></a>
+<a class="soc glass" href="mailto:riouxsf@gmail.com" aria-label="Email">✉ <span>Email</span></a>
+<a class="soc glass" href="https://www.instagram.com/benabdeselem_saif_addin/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">◎ <span>Instagram</span></a>
+</div></div></footer>
+
+
+<button class="assistant-launch" id="assistantLaunch" type="button" aria-label="افتح مساعد RIOUX">✦</button>
+<aside class="assistant-panel" id="assistantPanel" aria-label="مساعد RIOUX" aria-hidden="true"><div class="assistant-head"><div><strong>RIOUX AI ASSISTANT</strong><div><span class="assistant-status" id="assistantStatus">مساعد الموقع</span></div></div><div class="assistant-tools"><button id="assistantClear" type="button" title="مسح المحادثة">مسح</button><button class="assistant-close" id="assistantClose" type="button" aria-label="إغلاق">×</button></div></div><div class="assistant-messages" id="assistantMessages"><div class="assistant-msg bot">أهلاً بك! أنا مساعد RIOUX. اسألني عن الخدمات أو الطلبات أو الأسعار أو الدفع.</div></div><form class="assistant-form" id="assistantForm"><input id="assistantInput" maxlength="2000" placeholder="اكتب سؤالك..." autocomplete="off" required><button type="submit">إرسال</button></form></aside>
+
+<div class="toast glass" id="toast"></div>
+<div class="tabbar glass">
+ <a href="#home" class="on"><b>⌂</b>الرئيسية</a><a href="/showcase.html"><b>◈</b>3D</a><a href="#services"><b>✦</b>الخدمات</a><a href="#about"><b>✦</b>من نحن</a><a href="#order"><b>✉</b>اطلب</a>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script>
+// ضع رقم WhatsApp بصيغة دولية بدون + أو مسافات، مثال الجزائر: 2135XXXXXXXX
+const WHATSAPP_NUMBER = "213551313599";
+
+// ضوء يتبع الإصبع/الماوس فوق الزجاج
+document.addEventListener("pointermove", e => {
+ const g = e.target.closest && e.target.closest(".glass");
+ if(!g) return;
+ const r = g.getBoundingClientRect();
+ g.style.setProperty("--mx", (e.clientX - r.left) + "px");
+ g.style.setProperty("--my", (e.clientY - r.top) + "px");
+});
+
+// Segmented control
+const seg = document.getElementById("seg"), thumb = document.getElementById("thumb");
+const btns = [...seg.querySelectorAll("button")];
+function moveThumb(b){ thumb.style.width = b.offsetWidth + "px"; thumb.style.left = b.offsetLeft + "px"; }
+let activeCategory="all";
+function applyServiceFilters(){
+ const q=(serviceSearch?.value||"").trim().toLocaleLowerCase("ar");
+ document.querySelectorAll("#cards .card").forEach(c=>{
+  const categoryOk=activeCategory==="all"||c.dataset.c.split(" ").includes(activeCategory);
+  const searchOk=!q||c.textContent.toLocaleLowerCase("ar").includes(q);
+  c.classList.toggle("hide",!(categoryOk&&searchOk));
+ });
+}
+btns.forEach(b => b.addEventListener("click", () => {
+ btns.forEach(x => x.classList.toggle("on", x === b));
+ moveThumb(b);activeCategory=b.dataset.f;applyServiceFilters();
+}));
+const init = () => moveThumb(seg.querySelector(".on"));
+init(); window.addEventListener("resize", init);
+if(document.fonts) document.fonts.ready.then(init);
+
+// تمييز الرابط النشط
+const links = document.querySelectorAll(".links a,.tabbar a");
+const io = new IntersectionObserver(es => es.forEach(en => {
+ if(en.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+}), {rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("section[id]").forEach(s => io.observe(s));
+
+// إشعار
+const toast = document.getElementById("toast");
+function notify(t){ toast.textContent = t; toast.classList.add("show"); setTimeout(() => toast.classList.remove("show"), 3200); }
+
+document.getElementById("orderForm").addEventListener("submit", async function(e){
+ e.preventDefault();
+ const val = id => document.getElementById(id).value.trim();
+ const payload={name:val("name"),phone:val("phone"),email:val("orderEmail"),service:val("service"),details:val("details"),budget:val("budget")};
+ const waWindow=window.open("about:blank","_blank");
+ if(waWindow){waWindow.document.write("<p style='font-family:sans-serif;padding:24px'>جارٍ تجهيز رسالة الطلب...</p>");}
+ try{
+  const r=await fetch("/api/orders",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  const d=await r.json();
+  if(!r.ok||!d.reference)throw Error(d.error||"تعذر تسجيل الطلب. تحقق من الاتصال ثم حاول مجدداً.");
+  const reference=d.reference;
+  const message=`طلب خدمة جديد - RIOUX\nالاسم: ${payload.name}\nالبريد: ${payload.email||"غير محدد"}\nالهاتف: ${payload.phone}\nالخدمة: ${payload.service}\nالميزانية: ${payload.budget||"غير محددة"}\nالتفاصيل: ${payload.details||"لا توجد تفاصيل"}\nرقم الطلب: ${reference}`;
+  const waUrl=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+  if(waWindow)waWindow.location.href=waUrl;else notify("تم تسجيل الطلب. رقم التتبع: "+reference+" — افتح WhatsApp يدوياً لإرسال التفاصيل.");
+  document.getElementById("trackCode").value=reference;
+  document.getElementById("trackOutput").textContent="الحالة: قيد المراجعة — رقم التتبع: "+reference;
+  notify("تم تسجيل طلبك بنجاح. رقم التتبع: "+reference);
+  e.target.reset();
+ }catch(err){
+  if(waWindow)waWindow.close();
+  notify(err.message||"تعذر تسجيل الطلب");
+  document.getElementById("trackOutput").textContent=err.message||"تعذر تسجيل الطلب";
+ }
+});
+document.getElementById("ticketForm").addEventListener("submit",async e=>{
+ e.preventDefault();const val=id=>document.getElementById(id).value.trim(),out=document.getElementById("ticketResult");
+ try{const r=await fetch("/api/tickets",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:val("ticketName"),email:val("ticketEmail"),subject:val("ticketSubject"),message:val("ticketMessage")})});const d=await r.json();if(!r.ok)throw Error(d.error||"تعذر إرسال التذكرة");out.textContent="تم استلام تذكرتك بنجاح. رقمها: "+d.id; e.target.reset();}
+ catch(err){out.textContent=err.message+" — يمكنك التواصل عبر البريد أو WhatsApp.";}
+});
+document.getElementById("trackForm").addEventListener("submit",async e=>{
+ e.preventDefault();const out=document.getElementById("trackOutput");out.textContent="جارٍ البحث...";
+ try{const r=await fetch("/api/track?ref="+encodeURIComponent(document.getElementById("trackCode").value.trim()));const d=await r.json();out.textContent=r.ok?("الحالة: "+d.statusLabel+" — آخر تحديث: "+d.updatedAt):(d.error||"لم يتم العثور على الطلب.");}
+ catch(err){out.textContent="تعذر الاتصال بخدمة التتبع. حاول لاحقاً.";}
+});
+// البحث الفوري في الخدمات
+const serviceSearch=document.getElementById("serviceSearch"),clearServiceSearch=document.getElementById("clearServiceSearch");
+function filterServices(){applyServiceFilters();}
+serviceSearch?.addEventListener("input",filterServices);clearServiceSearch?.addEventListener("click",()=>{serviceSearch.value="";filterServices();serviceSearch.focus();});
+let generatedBrief="";
+document.getElementById("makeBrief")?.addEventListener("click",()=>{const get=id=>document.getElementById(id).value.trim();generatedBrief=`طلب مشروع جديد - RIOUX STUDIO\nنوع المشروع: ${get("briefType")}\nالهدف: ${get("briefGoal")||"لم أحدد بعد"}\nالخصائص المطلوبة: ${get("briefFeatures")||"أحتاج مناقشة التفاصيل"}\nالمدة المتوقعة: ${get("briefDeadline")}\nالميزانية: ${get("briefBudget")}`;document.getElementById("briefResult").textContent=generatedBrief;});
+document.getElementById("copyBrief")?.addEventListener("click",async()=>{if(!generatedBrief){notify("أنشئ وصف المشروع أولاً.");return;}try{await navigator.clipboard.writeText(generatedBrief);notify("تم نسخ وصف المشروع.");}catch{notify("تعذر النسخ تلقائياً. حدّد النص وانسخه يدوياً.");}});
+
+
+// خريطة الجزائر مع علامة تقريبية لوسط مدينة وهران (بدون تحديد منزل المستخدم).
+(function initAlgeriaMap(){
+ const host=document.getElementById("algeriaMap");
+ if(!host)return;
+ const mode=document.getElementById("mapMode");
+ mode?.addEventListener("click",()=>{
+  const active=host.closest(".map-shell").classList.toggle("is-3d");
+  mode.textContent=active?"عرض 2D":"عرض 3D";
+  mode.setAttribute("aria-pressed",String(active));
+  setTimeout(()=>window.oranMap?.invalidateSize(),520);
+ });
+ if(!window.L){host.innerHTML='<p style="padding:24px;color:#fff">تعذر تحميل الخريطة. تحقق من اتصال الإنترنت ثم أعد تحميل الصفحة.</p>';return;}
+ const map=L.map(host,{scrollWheelZoom:false}).setView([28.0,2.6],5);
+ L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+  maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+ }).addTo(map);
+ const oran=[35.6971,-0.6308];
+ const marker=L.marker(oran,{icon:L.divIcon({className:"",html:'<div class="oran-pulse"></div>',iconSize:[20,20],iconAnchor:[10,10]})}).addTo(map);
+ marker.bindPopup("<strong>وهران · Oran</strong><br>نقطة تقريبية لوسط المدينة — الجزائر");
+ window.oranMap=map;
+})();
+
+function safeText(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+async function loadPublicSite(){
+ try{
+  const r=await fetch("/api/public/site");if(!r.ok)return;const d=await r.json();
+  const prices=document.getElementById("publicPrices");
+  if(prices){
+   if(!d.prices?.length)prices.innerHTML='<p class="sub">تواصل معنا للحصول على عرض سعر مخصص.</p>';
+   else prices.innerHTML=d.prices.map(x=>`<article class="card glass"><h3>${safeText(x.service)}</h3><div class="price">${safeText(x.price)}</div><p>${safeText(x.note||'')}</p></article>`).join('');
+  }
+  if(d.settings?.announcement){
+   const bar=document.createElement("div");bar.className="glass";bar.textContent=d.settings.announcement;
+   bar.style.cssText="max-width:1200px;margin:12px auto;padding:12px 18px;text-align:center";
+   document.body.insertBefore(bar,document.body.firstChild);
+  }
+  if(d.settings?.siteName)document.title=d.settings.siteName+" | RIOUX";
+  if(d.settings?.phone){document.querySelectorAll('a[href^="tel:"]').forEach(a=>a.href="tel:"+d.settings.phone);}
+  if(d.settings?.email){document.querySelectorAll('a[href^="mailto:"]').forEach(a=>a.href="mailto:"+d.settings.email);}
+  if(d.settings?.whatsapp){const number=d.settings.whatsapp.replace(/\D/g,"");document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>a.href="https://wa.me/"+number);}
+ }catch(e){console.warn("تعذر تحميل بيانات الموقع العامة",e);}
+}
+loadPublicSite();
+(()=>{
+ const loader=document.getElementById('introLoader');
+ if(!loader)return;
+ let hidden=false;
+ const hideLoader=()=>{if(hidden)return;hidden=true;loader.classList.add('done');loader.setAttribute('aria-hidden','true');setTimeout(()=>loader.remove(),1000)};
+ const onReady=()=>setTimeout(hideLoader,900);
+ if(document.readyState==='complete')onReady();else window.addEventListener('load',onReady,{once:true});
+ // Safety net: never leave the intro covering the site if a remote asset stalls.
+ setTimeout(hideLoader,9000);
+})();
+
+// RIOUX V9 motion engine
+(()=>{const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;const bar=document.querySelector('#scrollProgress i');const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;if(bar)bar.style.width=(max>0?scrollY/max*100:0)+'%'};addEventListener('scroll',update,{passive:true});update();
+ const targets=[...document.querySelectorAll('.section .head,.section .card,.section .tool-card,.hero>div,.order>.info,.order>.glass,.map-shell,footer .foot')];targets.forEach((el,i)=>{el.classList.add('reveal');if(el.matches('.hero>div:first-child,.order>.info'))el.classList.add('reveal-left');if(el.matches('.hero>div:last-child,.order>.glass'))el.classList.add('reveal-right');el.style.transitionDelay=(i%4*70)+'ms'});
+ if('IntersectionObserver'in window){const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');obs.unobserve(e.target)}}),{threshold:.12});targets.forEach(el=>obs.observe(el))}else targets.forEach(el=>el.classList.add('is-visible'));
+ /* Stable mode: card and logo transforms are CSS-only to avoid pointer jitter. */
+ document.addEventListener('click',e=>{const el=e.target.closest('.btn,.seg button,.map-mode,.clear-search');if(!el||reduce)return;const r=el.getBoundingClientRect(),size=Math.max(r.width,r.height)*1.25,d=document.createElement('span');d.className='ripple';d.style.width=d.style.height=size+'px';d.style.left=(e.clientX-r.left-size/2)+'px';d.style.top=(e.clientY-r.top-size/2)+'px';el.appendChild(d);setTimeout(()=>d.remove(),700)});
+ const c=document.getElementById('fxCanvas'),ctx=c?.getContext('2d');if(c&&ctx&&!reduce){let w,h,dpr,ps=[],raf;const resize=()=>{dpr=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;c.style.width=w+'px';c.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);ps=Array.from({length:Math.min(58,Math.max(22,Math.floor(w*h/26000)))},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.24,r:Math.random()*1.5+.5,a:Math.random()*.4+.12}))};const draw=()=>{ctx.clearRect(0,0,w,h);ps.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle=`rgba(206,139,255,${p.a})`;ctx.fill();for(let j=i+1;j<ps.length;j++){const q=ps[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<100){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=`rgba(174,105,255,${(1-d/100)*.08})`;ctx.stroke()}}});raf=requestAnimationFrame(draw)};resize();draw();addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0}else if(!raf)draw()})}
+})();
+
+
+// Client account, dashboard and manual payment notifications
+async function portalApi(url,opts={}){const r=await fetch(url,{...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||'تعذر تنفيذ العملية');return d}
+function portalAuth(show,client){document.getElementById('portalAuth').style.display=show?'block':'none';document.getElementById('portalDashboard').style.display=show?'none':'block';if(client){document.getElementById('portalWelcome').textContent='مرحباً، '+client.name;document.getElementById('portalEmail').textContent=client.email;}}
+async function loadPortal(){try{const d=await portalApi('/api/client/dashboard');portalAuth(false,d.client);document.getElementById('portalOrderCount').textContent=d.orders.length;document.getElementById('portalInvoiceCount').textContent=d.invoices.length;document.getElementById('portalPaymentCount').textContent=d.payments.length;document.getElementById('portalOrders').innerHTML=d.orders.map(o=>`<article class="portal-item"><b>${escapePortal(o.reference)}</b> · ${escapePortal(o.service)}<br><small>${escapePortal(o.createdAt||'')} · ${escapePortal(o.statusLabel||o.status)}</small><p>${escapePortal(o.details||'')}</p></article>`).join('')||'<p class="note">لا توجد طلبات مرتبطة بحسابك بعد. عند إرسال طلب جديد، استعمل نفس البريد الإلكتروني.</p>';
+ document.getElementById('portalProjects').innerHTML=(d.projects||[]).map(p=>`<article class="portal-item"><b>${escapePortal(p.title)}</b><br><small>${escapePortal(p.status)} · ${Number(p.progress)||0}% إنجاز · ${p.dueDate?'التسليم: '+escapePortal(p.dueDate):'موعد التسليم غير محدد'}</small><p>${escapePortal(p.description||'')}</p><div style="height:7px;background:#252b36;border-radius:9px;overflow:hidden"><span style="display:block;height:100%;width:${Math.max(0,Math.min(100,Number(p.progress)||0))}%;background:linear-gradient(90deg,#b77aff,#d7b0ff)"></span></div></article>`).join('')||'<p class="note">لا توجد مشاريع مرتبطة بحسابك حالياً.</p>';
+ document.getElementById('portalInvoices').innerHTML=d.invoices.map(i=>`<article class="portal-item"><b>${escapePortal(i.number)}</b> · ${Number(i.amount).toLocaleString('fr-DZ')} ${escapePortal(i.currency)}<br><small>${escapePortal(i.description||'خدمة RIOUX')} · ${escapePortal(i.status)} · المتبقي: ${Number(i.remainingAmount??i.amount).toLocaleString('fr-DZ')} ${escapePortal(i.currency)} ${i.dueDate?'· آخر أجل: '+escapePortal(i.dueDate):''}</small>${['unpaid','partial'].includes(i.status)?`<form class="pay-form" data-invoice="${escapePortal(i.id)}"><input name="amount" type="number" min="1" max="${Number(i.remainingAmount??i.amount)}" step="0.01" placeholder="مبلغ الدفعة" required><select name="method"><option>تحويل بريدي/بنكي</option><option>دفع يدوي متفق عليه</option><option>طريقة أخرى</option></select><input class="full" name="reference" placeholder="مرجع التحويل أو ملاحظة الدفع" required><button class="btn full" type="submit">إرسال إشعار الدفع</button></form>`:''}</article>`).join('')||'<p class="note">لا توجد فواتير صادرة لحسابك حالياً.</p>';
+ document.getElementById('portalPayments').innerHTML=d.payments.map(x=>`<article class="portal-item"><b>${Number(x.amount).toLocaleString('fr-DZ')} ${escapePortal(x.currency||'DZD')}</b> · ${escapePortal(x.status)}<br><small>${escapePortal(x.method)} · ${escapePortal(x.reference)} · ${escapePortal(x.createdAt)}</small></article>`).join('')||'<p class="note">لا توجد إشعارات دفع.</p>';
+ }catch(e){portalAuth(true);}}
+function escapePortal(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('clientLogin').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('clientLoginMsg');m.textContent='جارٍ تسجيل الدخول...';try{await portalApi('/api/client/login',{method:'POST',body:JSON.stringify({email:document.getElementById('clientLoginEmail').value,password:document.getElementById('clientLoginPass').value})});await loadPortal();m.textContent='';}catch(err){m.textContent=err.message;}});
+document.getElementById('clientRegister').addEventListener('submit',async e=>{e.preventDefault();const m=document.getElementById('clientRegisterMsg');m.textContent='جارٍ إنشاء الحساب...';try{await portalApi('/api/client/register',{method:'POST',body:JSON.stringify({name:document.getElementById('clientRegName').value,email:document.getElementById('clientRegEmail').value,password:document.getElementById('clientRegPass').value})});await loadPortal();m.textContent='';}catch(err){m.textContent=err.message;}});
+document.getElementById('clientLogout').addEventListener('click',async()=>{const b=document.getElementById('clientLogout');b.disabled=true;try{await portalApi('/api/client/logout',{method:'POST'});portalAuth(true);notify('تم تسجيل الخروج بنجاح.');}catch(err){notify(err.message||'تعذر تسجيل الخروج.');}finally{b.disabled=false;}});
+document.getElementById('portalInvoices').addEventListener('submit',async e=>{if(!e.target.matches('.pay-form'))return;e.preventDefault();const f=e.target;try{await portalApi('/api/client/payments',{method:'POST',body:JSON.stringify({invoiceId:f.dataset.invoice,amount:f.amount.value,method:f.method.value,reference:f.reference.value})});await loadPortal();alert('تم إرسال إشعار الدفع. ستراجعه الإدارة قبل تأكيده.');}catch(err){alert(err.message);}});
+loadPortal();
+// RIOUX V13 assistant: persistent local conversation, status and resilient UX
+const CHAT_KEY='rioux_v13_chat';let assistantHistory=[];try{const saved=JSON.parse(localStorage.getItem(CHAT_KEY)||'[]');if(Array.isArray(saved))assistantHistory=saved.filter(x=>x&&['user','assistant'].includes(x.role)&&typeof x.content==='string').slice(-30)}catch{}
+const assistantPanel=document.getElementById('assistantPanel'),assistantBox=document.getElementById('assistantMessages');
+function saveAssistant(){try{localStorage.setItem(CHAT_KEY,JSON.stringify(assistantHistory.slice(-30)))}catch{}}
+function toastV13(message){const t=document.getElementById('v13Toast');if(!t)return;t.textContent=message;t.classList.add('show');clearTimeout(window.__riouxToastTimer);window.__riouxToastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
+function renderAssistant(){assistantBox.innerHTML='';if(!assistantHistory.length){addAssistantMessage('أهلاً بك! أنا مساعد RIOUX. اسألني عن الخدمات أو الطلبات أو الأسعار أو الدفع.','bot');return}assistantHistory.forEach(x=>addAssistantMessage(x.content,x.role==='user'?'user':'bot'))}
+function addAssistantMessage(text,who,extra=''){const el=document.createElement('div');el.className='assistant-msg '+who+(extra?' '+extra:'');el.textContent=text;assistantBox.appendChild(el);assistantBox.scrollTop=assistantBox.scrollHeight;return el}
+renderAssistant();
+document.getElementById('assistantLaunch').addEventListener('click',()=>{assistantPanel.classList.add('open');assistantPanel.setAttribute('aria-hidden','false');document.getElementById('assistantInput').focus()});
+document.getElementById('assistantClose').addEventListener('click',()=>{assistantPanel.classList.remove('open');assistantPanel.setAttribute('aria-hidden','true')});
+document.getElementById('assistantClear').addEventListener('click',()=>{assistantHistory=[];saveAssistant();renderAssistant();toastV13('تم مسح المحادثة من هذا المتصفح')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&assistantPanel.classList.contains('open')){assistantPanel.classList.remove('open');assistantPanel.setAttribute('aria-hidden','true')}});
+(async()=>{try{const r=await fetch('/api/public/status');if(r.ok){const st=await r.json();const el=document.getElementById('assistantStatus');if(el)el.textContent=st.aiAvailable?'AI متصل':'مساعد الموقع · الوضع الأساسي'}}catch{}})();
+document.getElementById('assistantForm').addEventListener('submit',async e=>{e.preventDefault();const input=document.getElementById('assistantInput'),message=input.value.trim();if(!message)return;input.value='';assistantHistory.push({role:'user',content:message});addAssistantMessage(message,'user');saveAssistant();const wait=addAssistantMessage('•••','bot','typing');const send=document.querySelector('.assistant-form button');send.disabled=true;send.textContent='...';try{const d=await portalApi('/api/assistant/chat',{method:'POST',body:JSON.stringify({message,history:assistantHistory.slice(-9,-1)})});wait.remove();assistantHistory.push({role:'assistant',content:d.answer});addAssistantMessage(d.answer,'bot');assistantHistory=assistantHistory.slice(-30);saveAssistant();const el=document.getElementById('assistantStatus');if(el)el.textContent=d.mode==='ai'?'RIOUX AI · متصل':'مساعد RIOUX · الوضع الأساسي'}catch(err){wait.classList.remove('typing');wait.classList.add('error');wait.textContent=err.message||'صار خطأ في الاتصال. حاول مرة أخرى.'}finally{send.disabled=false;send.textContent='إرسال';input.focus()}});
+
+
+// lightweight CSS 3D playground (no external 3D dependency)
+(()=>{const stage=document.getElementById('playgroundStage'),obj=document.getElementById('playgroundObject'),caption=document.getElementById('playgroundCaption'),motion=document.getElementById('playgroundMotion');if(!stage||!obj)return;let paused=false;stage.addEventListener('pointermove',e=>{const r=stage.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;obj.style.transform=`rotateX(${-y*9}deg) rotateY(${x*11}deg) translateZ(4px)`});stage.addEventListener('pointerleave',()=>obj.style.transform='rotateX(0) rotateY(0)');document.querySelectorAll('[data-shape]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-shape]').forEach(x=>x.classList.toggle('active',x===b));const mode=b.dataset.shape;obj.style.filter=mode==='orbit'?'hue-rotate(70deg)':mode==='pulse'?'hue-rotate(145deg) saturate(1.5)':'';obj.style.scale=mode==='pulse'?'1.12':'1';caption.textContent=mode.toUpperCase()+' MODE · INTERACTIVE 3D';}));motion.addEventListener('click',()=>{paused=!paused;stage.querySelectorAll('.playground-ring,.playground-core').forEach(x=>x.style.animationPlayState=paused?'paused':'running');motion.textContent=paused?'تشغيل الحركة':'إيقاف الحركة';motion.classList.toggle('active',paused);});})();
+
+</script>
+<div id="riouxThemeDock">
+ <button id="riouxThemeToggle" type="button" aria-expanded="false" aria-controls="riouxThemePanel">✦ ألوان وحركة الموقع</button>
+ <div id="riouxThemePanel" aria-label="تخصيص ألوان الموقع">
+  <strong>اختاري لون الموقع</strong>
+  <div class="rioux-swatches">
+   <button class="rioux-swatch" type="button" data-rioux-theme="mauve" aria-label="Mauve Purple" aria-pressed="true" style="background:linear-gradient(135deg,#6d28d9,#a855f7,#e879f9)"></button>
+   <button class="rioux-swatch" type="button" data-rioux-theme="ocean" aria-label="Neon Ocean" aria-pressed="false" style="background:linear-gradient(135deg,#164e9a,#06b6d4,#a5f3fc)"></button>
+   <button class="rioux-swatch" type="button" data-rioux-theme="rose" aria-label="Rose Pink" aria-pressed="false" style="background:linear-gradient(135deg,#9d174d,#ec4899,#fbcfe8)"></button>
+   <button class="rioux-swatch" type="button" data-rioux-theme="emerald" aria-label="Emerald" aria-pressed="false" style="background:linear-gradient(135deg,#065f46,#10b981,#a7f3d0)"></button>
+  </div>
+  <button id="riouxMotionToggle" class="rioux-motion-toggle" type="button" aria-pressed="true">إيقاف حركة الألوان</button>
+  <small>يتم حفظ اختيارك تلقائياً على هذا الجهاز.</small>
+ </div>
+</div>
+
+<div id="v13Toast" role="status" aria-live="polite"></div>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));}</script>
+
+<script>
+(()=>{
+ const body=document.body, dock=document.getElementById('riouxThemeDock');
+ if(!dock)return;
+ const toggle=document.getElementById('riouxThemeToggle'),panel=document.getElementById('riouxThemePanel'),motion=document.getElementById('riouxMotionToggle'),swatches=[...dock.querySelectorAll('[data-rioux-theme]')];
+ const valid=['mauve','ocean','rose','emerald'];
+ let saved={};try{saved=JSON.parse(localStorage.getItem('rioux_v20_2_appearance')||'{}')||{}}catch{}
+ const applyTheme=name=>{if(!valid.includes(name))name='mauve';body.dataset.riouxTheme=name;swatches.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.riouxTheme===name)));saved.theme=name;persist()};
+ const applyMotion=on=>{body.dataset.colorMotion=on?'on':'off';motion.textContent=on?'إيقاف حركة الألوان':'تشغيل حركة الألوان';motion.setAttribute('aria-pressed',String(on));saved.motion=on;persist()};
+ const persist=()=>{try{localStorage.setItem('rioux_v20_2_appearance',JSON.stringify(saved))}catch{}};
+ toggle.addEventListener('click',()=>{const open=panel.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))});
+ swatches.forEach(b=>b.addEventListener('click',()=>applyTheme(b.dataset.riouxTheme)));
+ motion.addEventListener('click',()=>applyMotion(body.dataset.colorMotion!=='on'));
+ document.addEventListener('click',e=>{if(!dock.contains(e.target)){panel.classList.remove('open');toggle.setAttribute('aria-expanded','false')}});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){panel.classList.remove('open');toggle.setAttribute('aria-expanded','false')}});
+ applyTheme(saved.theme||'mauve');applyMotion(saved.motion!==false);
+})();
+</script>
+
+
+
+<style id="rioux-motion-system-v20-6">
+:root {
+  --rx-motion-ease: cubic-bezier(.22,.75,.22,1);
+  --rx-motion-fast: 180ms;
+  --rx-motion-normal: 320ms;
+  --rx-motion-slow: 680ms;
+}
+html { scroll-behavior: smooth; }
+body, button, a, input, textarea, select, .btn, .card, .glass, .panel, .modal {
+  transition-timing-function: var(--rx-motion-ease);
+}
+button, a, .btn, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible, a:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible {
+  outline: 2px solid rgba(196,151,255,.88);
+  outline-offset: 3px;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  button, .btn, [role="button"] {
+    transition: transform var(--rx-motion-fast) var(--rx-motion-ease),
+                box-shadow var(--rx-motion-normal) var(--rx-motion-ease),
+                background-color var(--rx-motion-normal) var(--rx-motion-ease),
+                border-color var(--rx-motion-normal) var(--rx-motion-ease);
+  }
+  button:hover, .btn:hover, [role="button"]:hover {
+    transform: translateY(-2px);
+  }
+  button:active, .btn:active, [role="button"]:active {
+    transform: translateY(0) scale(.985);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+@media (max-width: 640px) {
+  html { scroll-behavior: auto; }
+}
+/* RIOUX V21 typography + responsive layout polish */
+:root{font-synthesis:none;text-rendering:optimizeLegibility}
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100% }
+body{font-family:"IBM Plex Sans Arabic",Arial,sans-serif;line-height:1.8}
+button,input,select,textarea{font-family:"IBM Plex Sans Arabic",Arial,sans-serif}
+h1,h2,h3,h4,h5,h6,.section-title{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;font-weight:800;letter-spacing:normal}
+p,li,label,small,.muted,.lead{font-family:"IBM Plex Sans Arabic",Arial,sans-serif}
+
+.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,3vw,40px)}
+.hero>*{min-width:0}
+.hero h1{font-size:clamp(38px,5.3vw,76px);line-height:1.22;letter-spacing:0;overflow-wrap:anywhere}
+.lead{line-height:1.95}
+.links a{font-size:13px;white-space:nowrap}
+.logo-card{max-width:440px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:112px}.hero h1{font-size:clamp(36px,8vw,60px)}}
+@media(max-width:560px){.hero h1{font-size:clamp(34px,9vw,48px);line-height:1.28}.lead{font-size:15px}.actions .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+</style>
+<style id="rioux-v23-actual-loader-and-animated-background">
+/* V23: force the requested logo intro and visible moving background above all older theme overrides */
+#introLoader{background:radial-gradient(ellipse at 50% 45%,#32134f 0%,#130820 48%,#05020b 100%)!important;color:#fff!important;isolation:isolate;overflow:hidden}
+#introLoader:before,#introLoader:after{content:"";position:absolute;left:50%;top:43%;width:min(82vw,720px);aspect-ratio:1;transform:translate(-50%,-50%) rotateX(68deg);border:1px solid #d8b4fe66;border-radius:44%;box-shadow:0 0 75px #a855f744,inset 0 0 65px #a855f722;animation:riouxLoaderOrbit 9s linear infinite;pointer-events:none}
+#introLoader:after{width:min(62vw,520px);border-color:#f0abfc77;animation-duration:13s;animation-direction:reverse}
+.loader-orbit{width:176px!important;height:176px!important;z-index:2;display:grid;place-items:center;perspective:900px;animation:riouxLogoLevitate 2.8s ease-in-out infinite!important}
+.loader-orbit img{display:block!important;width:124px!important;height:124px!important;max-width:none!important;object-fit:contain!important;border-radius:26px!important;padding:9px;background:linear-gradient(145deg,#ffffff20,#a855f722)!important;border:1px solid #e9d5ff99!important;box-shadow:0 0 30px #a855f799,0 0 90px #9333ea66!important;animation:riouxLogoTurn 4s ease-in-out infinite!important}
+.loader-cube{z-index:1;width:34px;height:34px}
+.loader-word{z-index:2;color:#fff!important;font-size:25px!important;letter-spacing:4px;text-shadow:0 0 25px #c084fc!important}
+.loader-word span{color:#e9d5ff!important}
+#introLoader small{z-index:2;color:#e9d5ff!important}
+.loader-line{z-index:2;width:190px;height:4px;background:#ffffff26!important;box-shadow:0 0 20px #a855f755}
+.loader-line i{background:linear-gradient(90deg,#a855f7,#fff,#e879f9)!important}
+@keyframes riouxLoaderOrbit{to{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(360deg)}}
+@keyframes riouxLogoLevitate{0%,100%{transform:translateY(0) rotateZ(-3deg)}50%{transform:translateY(-13px) rotateZ(3deg)}}
+@keyframes riouxLogoTurn{0%,100%{transform:rotateY(-16deg) rotateX(7deg) translateZ(24px)}50%{transform:rotateY(16deg) rotateX(-7deg) translateZ(38px) scale(1.04)}}
+/* Animated aurora waves stay visible on desktop and mobile */
+html,body{background-color:#07030d!important}
+body{background-image:radial-gradient(ellipse at 12% 18%,#7c3aed55,transparent 35%),radial-gradient(ellipse at 86% 35%,#c026d344,transparent 34%),radial-gradient(ellipse at 50% 100%,#6d28d933,transparent 42%),linear-gradient(135deg,#07030d,#140922 48%,#08040f)!important;background-size:180% 180%!important;animation:riouxV23Backdrop 16s ease-in-out infinite alternate!important}
+@keyframes riouxV23Backdrop{0%{background-position:0% 15%}50%{background-position:75% 55%}100%{background-position:100% 90%}}
+.orbs{z-index:-1!important;opacity:1!important;pointer-events:none}
+.orb{opacity:.34!important;filter:blur(88px)!important;will-change:transform;animation:riouxV23Orb 18s ease-in-out infinite alternate!important}
+.o1{background:#8b35e8!important}.o2{background:#4c1d95!important;animation-delay:-6s!important}.o3{background:#c026d3!important;animation-delay:-11s!important}
+@keyframes riouxV23Orb{0%{transform:translate3d(-5vw,-3vh,0) scale(.88)}50%{transform:translate3d(5vw,4vh,0) scale(1.13)}100%{transform:translate3d(-2vw,7vh,0) scale(.96)}}
+#fxCanvas{z-index:0!important;opacity:.28!important}
+body:after{content:none!important;display:none!important}
+nav{position:fixed!important;z-index:50!important}
+main,footer{position:relative;z-index:2}
+.assistant-launch{position:fixed!important;z-index:800!important;pointer-events:auto!important}
+.assistant-panel{position:fixed!important;z-index:801!important;pointer-events:auto!important}
+#riouxThemeDock{position:fixed!important;z-index:802!important;pointer-events:auto!important}
+#assistantPanel:not(.open){pointer-events:none!important}
+#assistantPanel.open{pointer-events:auto!important}
+@media(max-width:760px){body{animation:riouxV23Backdrop 16s ease-in-out infinite alternate!important}.orb{animation:riouxV23Orb 18s ease-in-out infinite alternate!important}}
+@media(prefers-reduced-motion:reduce){#introLoader .loader-orbit img,#introLoader .loader-orbit,#introLoader:before,#introLoader:after,body,.orb{animation-duration:8s!important;animation-iteration-count:infinite!important}}
+</style>
+
+<script>
+// RIOUX V22 course enrollment: preselect the course in the existing request form.
+document.querySelectorAll('.course-join').forEach(link=>link.addEventListener('click',()=>{
+ const service=document.getElementById('service');
+ const details=document.getElementById('details');
+ const budget=document.getElementById('budget');
+ const course=link.dataset.course, price=link.dataset.price;
+ if(service){let option=[...service.options].find(o=>o.value===course||o.textContent.trim()===course);if(!option){option=document.createElement('option');option.textContent=course;option.value=course;service.appendChild(option)}service.value=course;}
+ if(details&&!details.value.includes(course))details.value=`أرغب في التسجيل في ${course}. يرجى إرسال تفاصيل البرنامج وموعد التكوين.`;
+ if(budget){const custom=[...budget.options].find(o=>o.textContent.includes(price));if(custom)budget.value=custom.value;}
+}));
+</script>
+
+<style id="rioux-v23-2-3d-motion">
+:root{--rx3d-perspective:1100px}
+@media (prefers-reduced-motion:no-preference){
+  .card.glass,.course-card,.service-card,.logo-card,.playground,.project-card{
+    transform-style:preserve-3d;backface-visibility:hidden;
+    transition:transform .42s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s;
+    will-change:transform;
+  }
+  .card.glass:hover,.course-card:hover,.service-card:hover,.project-card:hover{
+    border-color:#d8b4fe88;box-shadow:0 24px 65px #0009,0 0 30px #a855f733;
+  }
+  .card.glass>* ,.course-card>*{transform:translateZ(12px)}
+  .course-card .ico{transform:translateZ(28px) scale(1.04);filter:drop-shadow(0 8px 18px #a855f755)}
+  .section .head h2{text-shadow:0 0 28px #b77aff35}
+  .hero .logo-card{animation:rx3dFloat 6s ease-in-out infinite}
+  @keyframes rx3dFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -10px;rotate:1deg}}
+  .rx-reveal{opacity:0;translate:0 24px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.8,.2,1)}
+  .rx-reveal.rx-visible{opacity:1;translate:0 0}
+}
+.rx-cursor-glow{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.45;
+ background:radial-gradient(420px circle at var(--rx-mx,50%) var(--rx-my,50%),#a855f714,transparent 70%)}
+@media(max-width:700px){.rx-cursor-glow{display:none}}
+</style>
+<script id="rioux-v23-2-motion-engine">
+(()=>{
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduce)return;
+ const glow=document.createElement('div');glow.className='rx-cursor-glow';document.body.appendChild(glow);
+ let raf=0,last=0;
+ addEventListener('pointermove',e=>{
+   if(e.pointerType!=='mouse')return;
+   if(raf)return;
+   raf=requestAnimationFrame(()=>{document.documentElement.style.setProperty('--rx-mx',e.clientX+'px');document.documentElement.style.setProperty('--rx-my',e.clientY+'px');raf=0});
+ },{passive:true});
+ const revealTargets=document.querySelectorAll('.section .head,.section .card,.section .glass,.hero>*');
+ if('IntersectionObserver'in window){
+  const io=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('rx-visible');io.unobserve(entry.target)}
+  }),{threshold:.08,rootMargin:'0px 0px -35px 0px'});
+  revealTargets.forEach(el=>{el.classList.add('rx-reveal');io.observe(el)});
+ }else revealTargets.forEach(el=>el.classList.add('rx-visible'));
+ document.querySelectorAll('.card.glass,.course-card,.project-card').forEach(card=>{
+  card.addEventListener('pointermove',e=>{
+   if(e.pointerType!=='mouse')return;
+   const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   card.style.transform=`perspective(1000px) rotateX(${(-y*5).toFixed(2)}deg) rotateY(${(x*6).toFixed(2)}deg) translateY(-3px)`;
+   card.style.setProperty('--mx',((x+.5)*100)+'%');card.style.setProperty('--my',((y+.5)*100)+'%');
+  });
+  card.addEventListener('pointerleave',()=>card.style.transform='');
+ });
+})();
+</script>
+
+
+<style id="rioux-v23-5-navigation-fix">
+/* V23.5: readable, balanced navigation on desktop and an accessible menu on compact screens. */
+nav.glass{
+  position:fixed!important;top:calc(12px + env(safe-area-inset-top))!important;left:0!important;right:0!important;
+  width:min(1440px,calc(100% - 40px))!important;min-height:68px;padding:9px 16px!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;
+  border:1px solid rgba(216,180,254,.48)!important;border-radius:25px!important;
+  background:rgba(17,8,30,.91)!important;box-shadow:0 12px 42px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.13)!important;
+  backdrop-filter:blur(24px) saturate(160%)!important;-webkit-backdrop-filter:blur(24px) saturate(160%)!important;
+}
+nav .brand{flex:0 0 auto;min-width:max-content;gap:9px;color:#fff!important;font-size:15px;line-height:1.2}
+nav .brand img{width:40px;height:40px;flex:0 0 40px;border:1px solid #d8b4feaa;box-shadow:0 0 15px #a855f755}
+nav .brand span{color:#c084fc!important}
+nav .links{flex:1 1 auto;min-width:0;display:flex!important;align-items:center;justify-content:center;gap:2px!important;white-space:nowrap}
+nav .links a{padding:8px 9px!important;color:#e8def1!important;font-size:12px!important;font-weight:600;line-height:1.4;border-radius:12px;transition:background .2s,color .2s,transform .2s}
+nav .links a:hover,nav .links a:focus-visible,nav .links a.on{background:rgba(192,132,252,.19)!important;color:#fff!important}
+nav .nav-btn{flex:0 0 auto;padding:10px 15px!important;font-size:12px!important;white-space:nowrap}
+.nav-toggle{display:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:43px;height:43px;padding:10px;border:1px solid #c084fc88;border-radius:14px;background:#ffffff0d;cursor:pointer}
+.nav-toggle span{display:block;width:19px;height:2px;border-radius:3px;background:#f5eaff;transition:transform .2s,opacity .2s}
+.nav-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.nav-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:1100px){
+ nav.glass{width:calc(100% - 28px)!important;min-height:64px;padding:8px 12px!important;border-radius:21px!important;gap:10px!important}
+ nav .nav-toggle{display:flex;order:2;flex:0 0 43px}
+ nav .brand{order:1;margin-inline-end:auto}
+ nav .nav-btn{display:none!important}
+ nav .links{display:none!important;position:absolute;top:calc(100% + 10px);left:0;right:0;order:3;flex:none;width:100%;padding:12px!important;
+   background:rgba(17,8,30,.97)!important;border:1px solid #c084fc66;border-radius:20px;box-shadow:0 18px 44px #0009;
+   white-space:normal;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px!important;max-height:min(68vh,480px);overflow-y:auto;overscroll-behavior:contain}
+ nav .links.is-open{display:grid!important}
+ nav .links a{display:flex;align-items:center;justify-content:center;min-height:42px;padding:9px 7px!important;text-align:center;font-size:13px!important;background:#ffffff08}
+}
+@media(max-width:420px){nav.glass{width:calc(100% - 20px)!important;top:calc(8px + env(safe-area-inset-top))!important}nav .brand{font-size:14px}nav .brand img{width:36px;height:36px;flex-basis:36px}.nav-toggle{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){nav *,nav *:before,nav *:after{transition:none!important}}
+</style>
+<script id="rioux-v23-5-navigation-controller">
+(()=>{
+ const nav=document.querySelector('nav.glass');
+ const toggle=nav?.querySelector('.nav-toggle');
+ const links=nav?.querySelector('.links');
+ if(!nav||!toggle||!links)return;
+ const close=()=>{links.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','فتح القائمة')};
+ toggle.addEventListener('click',()=>{
+  const opening=toggle.getAttribute('aria-expanded')!=='true';
+  toggle.setAttribute('aria-expanded',String(opening));
+  toggle.setAttribute('aria-label',opening?'إغلاق القائمة':'فتح القائمة');
+  links.classList.toggle('is-open',opening);
+ });
+ links.querySelectorAll('a').forEach(a=>a.addEventListener('click',close));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ document.addEventListener('click',e=>{if(!nav.contains(e.target))close()});
+ window.addEventListener('resize',()=>{if(window.innerWidth>1100)close()},{passive:true});
+})();
+</script>
+
+
+
+<style id="rioux-v23-6-click-and-loader-fix">
+/* V23.6: prevent decorative layers from intercepting input and let the mobile menu escape the glass shell. */
+#fxCanvas,.orbs,.orbs *,.rx-cursor-glow,body:before,body:after{pointer-events:none!important}
+nav.glass{z-index:1000!important;overflow:visible!important;isolation:isolate}
+nav.glass::before,nav.glass::after{pointer-events:none!important}
+nav .links{z-index:1002!important}
+nav .nav-toggle,nav .brand,nav .nav-btn,nav .links a{position:relative;z-index:1003!important;pointer-events:auto!important;touch-action:manipulation}
+main,main *{pointer-events:auto}
+button,a,[role="button"],input,select,textarea,label{touch-action:manipulation}
+button:disabled{cursor:not-allowed}
+#introLoader{z-index:20000!important;pointer-events:auto;isolation:isolate}
+#introLoader.done{pointer-events:none!important}
+#introLoader .loader-orbit,#introLoader .loader-orbit img{transform-style:preserve-3d;backface-visibility:hidden}
+#introLoader .loader-orbit img{animation:riouxLoaderLogo3D 3.8s ease-in-out infinite!important}
+#introLoader .loader-cube{left:8px;top:8px;transform-style:preserve-3d}
+@keyframes riouxLoaderLogo3D{0%,100%{transform:translateZ(24px) rotateY(-14deg) rotateX(7deg)}50%{transform:translateZ(54px) rotateY(14deg) rotateX(-7deg)}}
+@media(max-width:1100px){nav.glass{overflow:visible!important}nav .links.is-open{visibility:visible!important;opacity:1!important;pointer-events:auto!important}nav .links.is-open a{pointer-events:auto!important}}
+@media(prefers-reduced-motion:reduce){#introLoader .loader-orbit img{animation:none!important}}
+</style>
+<script id="rioux-v23-6-interaction-safety">
+(()=>{
+ const loader=document.getElementById('introLoader');
+ if(loader){let finished=false;const finish=()=>{if(finished)return;finished=true;loader.classList.add('done');loader.setAttribute('aria-hidden','true');setTimeout(()=>loader.remove(),850)};
+  if(document.readyState==='complete')setTimeout(finish,450);else window.addEventListener('load',()=>setTimeout(finish,450),{once:true});
+  // Hard timeout also covers stalled fonts, images and scripts.
+  setTimeout(finish,4200);
+ }
+ // Ensure every in-page navigation target exists before allowing a smooth jump.
+ document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const id=a.getAttribute('href');if(!id||id==='#')return;const target=document.querySelector(id);
+  if(target){e.preventDefault();target.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});history.replaceState(null,'',id)}
+ }));
+})();
+</script>
+
+</body>
+</html>

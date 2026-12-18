@@ -1,0 +1,266 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>RIOUX | مركز الإدارة</title><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet"><style>
+:root{color-scheme:dark;--bg:#07090d;--panel:#10141c;--line:#292f3a;--red:#c084fc;--red2:#7c3aed}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% -10%,#241333 0,transparent 42%),#07090d;color:#f5f6f8;font-family:Cairo,sans-serif}header{padding:15px 4%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292f3a;position:sticky;top:0;background:#090c12;z-index:5}.logo{font-weight:900;letter-spacing:2px;color:#c084fc}a{color:#dcb7ff;text-decoration:none}main{width:min(1250px,94%);margin:25px auto}.panel{background:linear-gradient(145deg,#141923,#0d1118);border:1px solid #303744;border-radius:18px;padding:20px;margin:16px 0}.login{max-width:440px;margin:8vh auto}.muted{color:#bda9cb}.hidden{display:none!important}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.stat{background:#1a202b;border-radius:14px;padding:14px}.stat b{display:block;font-size:26px;color:#c084fc}input,textarea,select{width:100%;padding:11px;border-radius:10px;background:#090d13;border:1px solid #343d4a;color:white;font:inherit;margin:5px 0 12px}button{background:linear-gradient(120deg,#d8b4fe,#7c3aed);border:0;border-radius:10px;padding:10px 17px;font:700 13px Cairo;cursor:pointer;color:#fff;margin:3px}button.secondary{background:#252d39;color:white}button.danger{background:#632d70;color:white}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.tabs button.active{outline:2px solid #c084fc}.tab{display:none}.tab.active{display:block}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:750px}td,th{text-align:right;padding:10px;border-bottom:1px solid #3b2948;font-size:13px;vertical-align:top}.msg{color:#ffb4cf;min-height:22px}.pill{display:inline-block;background:#28212a;padding:3px 9px;border-radius:20px}.actions{white-space:nowrap}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:700px){.split{grid-template-columns:1fr}header{position:static}}
+
+.logo{display:flex;align-items:center;gap:12px;color:#d6b2ff}.logo img{width:52px;height:52px;object-fit:contain;filter:drop-shadow(0 0 14px #b77aff88)}
+:root{color-scheme:dark}body{background:radial-gradient(ellipse at 50% 0%,#241333 0,#090c12 55%)}
+header{background:#100a19ee;border-color:#b77aff33}
+.logo{color:#d6b2ff}
+a{color:#d6b2ff}
+.panel{background:linear-gradient(145deg,#1a1325,#0d1118);border-color:#b77aff35;box-shadow:0 12px 35px #0005}
+.stat b{color:#d6b2ff}
+input,textarea,select{border-color:#654584;background:#100b19}
+button{background:linear-gradient(120deg,#d6b2ff,#8d50c7);color:#1c1028}
+button.secondary{background:#30213f;color:#f8efff;border:1px solid #a77ad044}
+button.danger{background:#632d70;color:white}
+.tabs button.active{outline-color:#c18aff}
+.msg{color:#e2c5ff}
+
+:root{--flow:linear-gradient(115deg,#7c3aed,#d8b4fe,#a855f7,#e879f9,#7c3aed)}
+body{background-size:180% 180%;animation:adminAmbient 18s ease-in-out infinite alternate}
+@keyframes adminAmbient{from{background-position:0% 0%}to{background-position:100% 100%}}
+.logo,.stat b{background:var(--flow);background-size:240% 240%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:adminFlow 10s ease-in-out infinite alternate}
+@keyframes adminFlow{from{background-position:0% 50%}to{background-position:100% 50%}}
+@keyframes adminAura{0%,100%{opacity:.24;transform:translate3d(-2%,0,0) scale(1)}50%{opacity:.5;transform:translate3d(2%,1%,0) scale(1.08)}}
+body{position:relative;isolation:isolate;background-size:220% 220%;animation:adminAmbient 14s ease-in-out infinite alternate}
+body:before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 18% 25%,#a855f733,transparent 32%),radial-gradient(ellipse at 82% 68%,#e879f922,transparent 34%);filter:blur(24px);animation:adminAura 9s ease-in-out infinite}
+.panel,.stat{transform:translateZ(0);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s;transform-style:preserve-3d}
+.panel:hover,.stat:hover{transform:perspective(900px) translateY(-4px) rotateX(.7deg);border-color:#c084fc88;box-shadow:0 22px 55px #0008,0 0 26px #a855f722}
+button,a,input,textarea,select{transition:filter .25s,box-shadow .25s,border-color .25s,transform .25s}
+button:hover{filter:brightness(1.15);transform:translateY(-2px);box-shadow:0 8px 24px #a855f744}
+input:focus,textarea:focus,select:focus{outline:0;border-color:#d8b4fe;box-shadow:0 0 0 3px #a855f733,0 0 22px #a855f722}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}}
+
+/* V20.1 admin motion refinement */
+:root{--flow:linear-gradient(115deg,#7c3aed,#c084fc,#f0a4ff,#9b5de5,#7c3aed)}
+body{background-color:#08050e;background-image:radial-gradient(ellipse at 12% 8%,#7c3aed2c,transparent 36%),radial-gradient(ellipse at 88% 65%,#c026d322,transparent 34%),linear-gradient(145deg,#08050e,#12091d 55%,#07040c);background-size:160% 160%;animation:adminAmbient 26s ease-in-out infinite alternate}
+header{background:#0d0817eF;border-color:#c084fc35;box-shadow:0 8px 32px #0005;backdrop-filter:blur(18px)}
+.panel{background:linear-gradient(145deg,#1a1226ed,#0c0913f2);border-color:#c084fc30;box-shadow:0 14px 42px #0007,inset 0 1px #fff1}
+.panel:hover{border-color:#d8b4fe77;box-shadow:0 22px 58px #0009,0 0 30px #8b35e826}
+.stat{background:linear-gradient(145deg,#21152e,#120d1b);border:1px solid #c084fc30;box-shadow:inset 0 1px #fff1}
+.stat b{background:var(--flow);background-size:240% 240%;background-clip:text;-webkit-background-clip:text;color:transparent}
+button{background:linear-gradient(120deg,#d8b4fe,#a855f7 55%,#7c3aed);box-shadow:0 7px 22px #8b35e82b;transition:transform .28s cubic-bezier(.2,1.3,.4,1),box-shadow .3s,filter .3s}
+button:hover{transform:translateY(-2px);box-shadow:0 12px 30px #8b35e855;filter:brightness(1.08)}
+button.secondary{background:linear-gradient(120deg,#30213f,#21152e);border:1px solid #c084fc35}
+button.danger{background:linear-gradient(120deg,#78345f,#4b1d42)}
+.tabs button.active{outline:1px solid #e0c6ff;box-shadow:0 0 22px #a855f744}
+input,textarea,select{border-color:#704a91;background:#100a19;transition:border-color .25s,box-shadow .25s}
+@keyframes adminAmbient{0%{background-position:0% 15%}100%{background-position:100% 85%}}
+@media(prefers-reduced-motion:reduce){body{animation:none}.panel,.stat,button{transition:none}}
+
+
+
+
+.portfolio-list{display:grid;gap:9px;margin-top:14px}.portfolio-item{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:14px;border:1px solid #b77aff24;background:#0d0b15;border-radius:13px}.portfolio-item small,.portfolio-item a{display:block;margin-top:5px;color:#bca9ce;font-size:11px}.portfolio-item a{color:#d6b2ff}.portfolio-item button{flex:0 0 auto}
+
+/* V23.3 — rebuilt admin control center */
+:root{--admin-accent:#c084fc;--admin-border:#ffffff18;--admin-card:#100d18}
+body{font-family:'IBM Plex Sans Arabic',sans-serif;min-height:100vh}
+header{padding:12px max(3%,calc((100% - 1380px)/2));backdrop-filter:blur(18px);box-shadow:0 8px 30px #0005}
+main{width:min(1380px,94%);margin:30px auto 70px}
+#app>div:first-child{padding:14px 4px 6px}h1,h2,h3{font-family:Alexandria,'IBM Plex Sans Arabic',sans-serif;letter-spacing:-.3px}
+h1{font-size:clamp(26px,4vw,38px);margin:0 0 8px}h2{font-size:21px;margin-top:0}h3{font-size:16px}
+.panel{border-radius:22px;padding:clamp(16px,2.4vw,28px);border-color:#b77aff30;background:linear-gradient(145deg,#171020f5,#0b0c13f5);box-shadow:0 18px 55px #0006}
+.tabs{position:sticky;top:78px;z-index:4;padding:10px;background:#0b0812eF;border:1px solid #b77aff2b;border-radius:16px;backdrop-filter:blur(18px);box-shadow:0 12px 35px #0005}
+.tabs button{padding:11px 15px;border:1px solid transparent;border-radius:11px;background:transparent;color:#d9c9e9;font-size:13px}
+.tabs button.active{background:linear-gradient(120deg,#8b5cf6,#c084fc);color:#160d20;outline:0;box-shadow:0 6px 22px #a855f744}
+.stat{padding:18px 19px;border:1px solid #b77aff20;background:linear-gradient(145deg,#21152e,#11101a);border-radius:17px;min-height:90px}
+.stat span{display:block;color:#c8b9d4;font-size:12px}.stat b{font:700 29px 'Space Grotesk',sans-serif;display:block;margin-top:8px}
+.overview-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:22px}.overview-head h2{font-size:27px;margin:8px 0}.eyebrow{font:700 10px 'Space Grotesk',sans-serif;letter-spacing:2px;color:#c084fc}.live-indicator{white-space:nowrap;color:#c9f7dc;background:#17442d66;border:1px solid #3fbd7966;border-radius:30px;padding:8px 12px;font-size:12px}.live-indicator:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#4ade80;margin-left:8px;box-shadow:0 0 12px #4ade80}
+.overview-stats{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:18px}.overview-columns{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.subpanel{min-width:0;border:1px solid #b77aff24;border-radius:16px;padding:17px;background:#0b0a12a8}.subpanel h3{margin:0 0 14px}.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.quick-actions button{min-height:44px;margin:0}.small-note{font-size:11px;line-height:1.8;margin:15px 0 0}.status-chip{display:inline-block;padding:4px 9px;border-radius:20px;background:#7c3aed25;border:1px solid #c084fc38;color:#e8d5ff;font-size:11px}
+input,textarea,select{border-radius:11px;padding:12px 13px}label{font-size:13px;color:#d9c9e9}button{border-radius:11px;padding:11px 16px}button:focus-visible,a:focus-visible{outline:2px solid #e9d5ff;outline-offset:3px}
+table{min-width:680px}th{color:#d7b9f7;font-weight:700;background:#a855f710}td,th{padding:12px;border-bottom-color:#ffffff12;line-height:1.65}.scroll{border-radius:12px}
+.login{margin-top:10vh;padding:30px}.login h2{font-size:25px}.msg{padding-top:7px}
+@media(max-width:900px){.overview-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.overview-columns{grid-template-columns:1fr}.tabs{top:0}}
+@media(max-width:600px){main{width:94%;margin:16px auto 45px}header{position:sticky;top:0;padding:10px 3%;gap:8px}.logo{font-size:11px;letter-spacing:1px}.logo img{width:38px;height:38px}.tabs{position:relative;top:auto;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}.tabs button{white-space:nowrap;flex:0 0 auto}.overview-head{flex-direction:column}.overview-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.stat{min-height:78px;padding:13px}.stat b{font-size:23px}.quick-actions{grid-template-columns:1fr}.panel{padding:15px;border-radius:16px}.actions button{padding:8px;font-size:11px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style><link rel="icon" type="image/webp" href="/assets/rioux-logo.webp">
+<style id="rioux-v20-3-white-mauve">
+/* V20.3 WHITE + MAUVE redesign: pearlescent studio, silk-wave motion */
+:root{--bg:#fbf9ff;--green:#9b68c8;--green2:#74439e;--accent-hot:#c18bdc;--accent-soft:#eadcf5;--text:#30243a;--muted:#796d83;--glass:linear-gradient(135deg,rgba(255,255,255,.94),rgba(249,243,255,.78));--edge:rgba(145,101,177,.22);--theme-a:#9b68c8;--theme-b:#eadcf5;--theme-c:#c18bdc;--theme-d:#70448e;--theme-glow:rgba(155,104,200,.22)}
+html,body{background:#fbf9ff!important;color:#30243a!important}
+body{background-image:radial-gradient(ellipse at 10% 12%,#eadcf5 0,transparent 34%),radial-gradient(ellipse at 88% 48%,#f4eafa 0,transparent 36%),linear-gradient(135deg,#fff 0%,#fbf8ff 48%,#f4edf9 100%)!important;background-size:180% 180%;animation:pearlCanvas 24s ease-in-out infinite alternate!important}
+@keyframes pearlCanvas{0%{background-position:0% 0%}50%{background-position:70% 35%}100%{background-position:100% 100%}}
+.orbs{opacity:.58}.orb{filter:blur(86px);opacity:.2!important}.o1{background:#c9a8df!important}.o2{background:#eee2f7!important}.o3{background:#d8c0e9!important}
+.glass,.card,.tool-card,.stat,.info,.portal-item,.portal-stat,.spec{background:rgba(255,255,255,.78)!important;border-color:#ddcce9!important;color:#30243a!important;box-shadow:0 18px 55px rgba(91,58,115,.10),inset 0 1px 0 #fff!important;backdrop-filter:blur(22px) saturate(145%)}
+nav,.tabbar{background:rgba(255,255,255,.86)!important;border:1px solid #e6d9ef!important;box-shadow:0 12px 36px #74528b18!important;color:#30243a!important}
+.links a,.tabbar a,.seg button,.line,.social .soc,label{color:#51445d!important}
+.lead,.sub,.card p,.tool-card p,.stat span,.info p,.note,.map-top small,.map-note,.foot,.hint,.spec span{color:#796d83!important}
+h1,h2,h3,h4,strong,.brand,.price,.stat b,.info h3,.section .head{color:#392a45}
+h1 em,.brand span,.price,.stat b,.ico,.service-tools>span{background:linear-gradient(110deg,#76508f,#bd91d5,#8d62ac,#d5b8e5);background-size:240% 240%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:silkInk 8s ease-in-out infinite alternate}
+@keyframes silkInk{to{background-position:100% 50%;filter:drop-shadow(0 5px 12px #b994d455)}}
+.btn:not(.ghost),.seg button.on,.controls button.active,.action.primary{background:linear-gradient(115deg,#76508f,#a77bc0,#d6bee5)!important;color:#fff!important;box-shadow:0 10px 26px #9b68c833!important}
+.btn.ghost,.clear-search,.map-mode,.controls button,.action,.rioux-motion-toggle{background:#fff!important;color:#604873!important;border:1px solid #dfcce9!important}
+input,select,textarea{background:#fff!important;color:#392a45!important;border:1px solid #dfcce9!important;box-shadow:inset 0 1px 3px #6d4c8010!important}input::placeholder,textarea::placeholder{color:#a093aa!important}select option{background:#fff;color:#392a45}
+.float-tag{background:#fff!important;color:#674a7a!important;border:1px solid #dfcce9!important;box-shadow:0 12px 35px #75518b20!important}
+#introLoader{background:radial-gradient(ellipse at center,#fff 0%,#f4eafa 56%,#e8d9f1 100%)!important;color:#392a45!important}#introLoader small{color:#806a91!important}.loader-word{color:#392a45!important}.loader-line{background:#e8d9f1!important}.loader-line i{background:linear-gradient(90deg,#8e65aa,#fff,#c5a4da)!important}
+.assistant-panel{background:rgba(255,255,255,.97)!important;color:#392a45!important;border-color:#dfcce9!important;box-shadow:0 18px 70px #75518b25!important}.assistant-head strong,.assistant-msg{color:#51405f!important}.assistant-msg{background:#f4edf8!important}
+#riouxThemeToggle{background:linear-gradient(115deg,#76508f,#b18ac8)!important;color:#fff!important;border-color:#dfcce9!important}#riouxThemePanel{background:#fffF!important;border-color:#dfcce9!important;box-shadow:0 18px 60px #75518b25!important}#riouxThemePanel strong{color:#392a45!important}#riouxThemePanel small{color:#796d83!important}
+#scrollProgress{background:#76508f18!important}#scrollProgress i{background:linear-gradient(90deg,#76508f,#d6bee5,#9b68c8)!important;box-shadow:0 0 14px #b18ac8!important}
+#fxCanvas{opacity:.16!important}body:after{opacity:.025!important;mix-blend-mode:multiply!important}
+.stage:before,.stage:after{border-color:#b18ac855!important;filter:drop-shadow(0 0 18px #b18ac855)!important}
+.card:after,.tool-card:after{background:linear-gradient(120deg,transparent 15%,#b18ac833 48%,transparent 72%)!important}
+.section .head h2:after{background:linear-gradient(90deg,#76508f,#d6bee5)!important;box-shadow:0 0 15px #b18ac855!important}
+.orbs:after{content:"";position:absolute;inset:-30%;pointer-events:none;background:conic-gradient(from 0deg at 50% 50%,transparent,#c7a5dc18,transparent,#eadcf544,transparent);filter:blur(50px);animation:silkVeil 32s linear infinite}
+@keyframes silkVeil{to{transform:rotate(360deg) scale(1.1)}}
+.reveal{transition:opacity .95s ease,transform 1s cubic-bezier(.16,1,.3,1),filter .95s ease!important}.logo-card{animation:pearlFloat 8s ease-in-out infinite!important}@keyframes pearlFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(1.5deg)}}
+
+</style>
+<style>
+
+/* Motion-only polish: preserve the current admin theme and layout */
+@keyframes riouxAdminGradientFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.btn:not(.ghost),.seg button.on,.controls button.active,.action.primary,button:not(.secondary):not(.danger){
+ background-size:220% 220%!important;
+ animation:riouxAdminGradientFlow 9s ease-in-out infinite!important;
+}
+.logo,.stat b,.tabs button.active{animation:riouxAdminGradientFlow 11s ease-in-out infinite}
+.panel,.stat{transition:box-shadow .3s ease,border-color .3s ease,transform .3s ease}
+.panel:hover,.stat:hover{box-shadow:0 15px 38px rgba(120,72,150,.14)!important}
+@media(prefers-reduced-motion:reduce){.btn:not(.ghost),.seg button.on,.controls button.active,.action.primary,button,.logo,.stat b,.tabs button.active{animation:none!important}}
+
+</style>
+<style id="rioux-v20-5-admin-dark">:root{color-scheme:dark}html,body{background:#05020b!important;color:#f8f5ff!important}body{background-image:radial-gradient(ellipse at 90% 0%,#6d28d955,transparent 34%),radial-gradient(ellipse at 0% 55%,#581c8750,transparent 32%),linear-gradient(145deg,#05020b,#100719)!important}header,main,.panel,.box,.card,.stat,.tab,.login-box{background:linear-gradient(145deg,#21132fdd,#0e0818ee)!important;border-color:#a855f755!important;color:#f8f5ff!important;box-shadow:0 18px 55px #0007,0 0 25px #9333ea18!important}h1,h2,h3,h4,b,strong,label{color:#fff!important}p,small,.muted{color:#c0b2ce!important}input,select,textarea{background:#10091b!important;color:#fff!important;border-color:#a855f766!important}button{transition:transform .25s,box-shadow .25s}button:hover{transform:translateY(-2px);box-shadow:0 8px 24px #9333ea55!important}a{color:#d8b4fe!important}</style><style id="rioux-admin-smooth-motion-v206">
+body{animation:adminSoftGlow 50s ease-in-out infinite alternate!important;background-size:130% 130%!important}
+@keyframes adminSoftGlow{from{background-position:46% 44%}to{background-position:54% 56%}}
+body:before{animation:adminSoftAura 36s ease-in-out infinite alternate!important;filter:blur(42px)!important}
+@keyframes adminSoftAura{from{opacity:.14;transform:translate3d(-1%,0,0)}to{opacity:.23;transform:translate3d(1%,1%,0)}}
+.logo,.stat b,.tabs button.active,h1 em,.brand span,.price,.ico{animation:none!important;background-size:100% 100%!important}
+.panel,.stat{transform:none!important;transition:box-shadow .25s ease,border-color .25s ease!important}
+.panel:hover,.stat:hover{transform:translateY(-1px)!important;box-shadow:0 14px 34px #0005,0 0 15px #a855f71a!important}
+button,a,input,textarea,select{transition:filter .2s ease,box-shadow .2s ease,border-color .2s ease!important}
+button:hover{transform:translateY(-1px)!important}
+@media(prefers-reduced-motion:reduce){body,body:before{animation:none!important}}
+</style>
+</head><body><header><div class="logo"><img src="/assets/rioux-logo.webp" alt="RIOUX Studio logo"> <span>RIOUX / CONTROL CENTER</span></div><div><a href="/">العودة للموقع</a> <button id="logoutBtn" class="secondary hidden" onclick="logout()">خروج</button></div></header><main>
+<section id="login" class="panel login"><h2>دخول الإدارة</h2><p class="muted">منطقة خاصة بمسؤول الموقع.</p><label>اسم المستخدم</label><input id="user" autocomplete="username" placeholder="اسم المستخدم المحدد في ADMIN_USERNAME"><label>كلمة المرور</label><input id="pass" type="password" autocomplete="current-password"><button onclick="login()">تسجيل الدخول</button><div id="loginMsg" class="msg"></div></section>
+<section id="app" class="hidden"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h1>لوحة التحكم</h1><p class="muted">إدارة الطلبات والعملاء والمحتوى والإعدادات.</p></div><button class="secondary" onclick="load()">↻ تحديث البيانات</button></div>
+<div class="grid"><div class="stat">كل الطلبات<b id="countOrders">0</b></div><div class="stat">طلبات قيد التنفيذ<b id="activeOrders">0</b></div><div class="stat">تذاكر مفتوحة<b id="countTickets">0</b></div></div>
+<nav class="tabs" aria-label="أقسام لوحة الإدارة"><button class="active" data-tab="overview">نظرة عامة</button><button data-tab="orders">الطلبات</button><button data-tab="tickets">الدعم والتذاكر</button><button data-tab="clients">العملاء</button><button data-tab="portfolio">معرض الأعمال</button><button data-tab="projects">المشاريع</button><button data-tab="invoices">الفواتير</button><button data-tab="payments">إشعارات الدفع</button><button data-tab="prices">الأسعار والخدمات</button><button data-tab="settings">إعدادات الموقع</button><button data-tab="ai">RIOUX AI</button><button data-tab="reports">التقارير وسجل النشاط</button></nav>
+<section id="overview" class="tab active panel"><div class="overview-head"><div><span class="eyebrow">RIOUX / ADMIN</span><h2>مركز القيادة</h2><p class="muted">نظرة مباشرة على نشاط الموقع والطلبات والعملاء.</p></div><span class="live-indicator">النظام متصل</span></div><div class="grid overview-stats"><div class="stat"><span>إجمالي الطلبات</span><b id="ovOrders">0</b></div><div class="stat"><span>طلبات نشطة</span><b id="ovActive">0</b></div><div class="stat"><span>العملاء المسجلون</span><b id="ovClients">0</b></div><div class="stat"><span>المشاريع</span><b id="ovProjects">0</b></div><div class="stat"><span>الفواتير غير المدفوعة</span><b id="ovInvoices">0</b></div><div class="stat"><span>دفعات بانتظار المراجعة</span><b id="ovPayments">0</b></div></div><div class="overview-columns"><div class="subpanel"><h3>آخر الطلبات</h3><div class="scroll"><table><thead><tr><th>المرجع</th><th>العميل</th><th>الخدمة</th><th>الحالة</th></tr></thead><tbody id="recentOrders"></tbody></table></div><button class="secondary" onclick="switchTab('orders')">عرض كل الطلبات ←</button></div><div class="subpanel"><h3>اختصارات الإدارة</h3><div class="quick-actions"><button onclick="switchTab('projects')">＋ إنشاء مشروع</button><button onclick="switchTab('invoices')">＋ إصدار فاتورة</button><button onclick="switchTab('payments')">مراجعة الدفعات</button><button onclick="switchTab('settings')">إعدادات الموقع</button><button onclick="switchTab('reports')">التقارير والنسخ الاحتياطي</button></div><p class="muted small-note">تأكد من مراجعة إشعارات الدفع يدوياً قبل اعتماد أي تحويل.</p></div></div></section>
+<section id="orders" class="tab panel"><h2>إدارة الطلبات</h2><input id="orderSearch" placeholder="بحث برقم الطلب أو الاسم أو الهاتف أو الخدمة..." oninput="renderOrders()"><div class="scroll"><table><thead><tr><th>رقم الطلب</th><th>العميل</th><th>الخدمة والتفاصيل</th><th>الميزانية</th><th>الحالة</th><th>ملاحظة داخلية</th><th>إجراءات</th></tr></thead><tbody id="ordersBody"></tbody></table></div><button class="secondary" onclick="exportOrders()">تصدير الطلبات CSV</button></section>
+<section id="clients" class="tab panel"><h2>حسابات العملاء</h2><p class="muted">قائمة الحسابات المسجلة. كلمات المرور لا تظهر في لوحة الإدارة.</p><input id="clientSearch" placeholder="ابحث بالاسم أو البريد..." oninput="renderClients()"><div class="scroll"><table><thead><tr><th>الاسم</th><th>البريد الإلكتروني</th><th>تاريخ التسجيل</th><th>الطلبات</th><th>المشاريع</th></tr></thead><tbody id="clientsBody"></tbody></table></div></section>
+<section id="portfolio" class="tab panel"><h2>إدارة معرض الأعمال</h2><p class="muted">أضف أعمالك لعرضها في الموقع العام. استخدم رابط صورة مباشر HTTPS إن توفر.</p><div class="split"><div><label>عنوان العمل</label><input id="portfolioTitle" placeholder="اسم المشروع"><label>التصنيف</label><input id="portfolioCategory" placeholder="Web Design / E-commerce"></div><div><label>رابط الصورة</label><input id="portfolioImage" type="url" placeholder="https://..."><label>وصف مختصر</label><textarea id="portfolioDescription" rows="2"></textarea></div></div><button onclick="createPortfolio()">＋ إضافة إلى المعرض</button><h3>الأعمال المنشورة</h3><div id="portfolioList" class="portfolio-list"></div></section>
+<section id="tickets" class="tab panel"><h2>الدعم والتذاكر</h2><input id="ticketSearch" placeholder="ابحث في التذاكر..." oninput="renderTickets()"><div class="scroll"><table><thead><tr><th>العميل</th><th>الموضوع والرسالة</th><th>البريد</th><th>الحالة</th><th>إجراءات</th></tr></thead><tbody id="ticketsBody"></tbody></table></div></section>
+
+
+<section id="projects" class="tab panel"><h2>إدارة المشاريع</h2><p class="muted">أنشئ مشروعاً واربطه بحساب عميل، ثم حدّث الحالة ونسبة الإنجاز.</p><div class="split"><div><label>بريد العميل</label><input id="projectEmail" type="email" placeholder="client@example.com"><label>عنوان المشروع</label><input id="projectTitle" placeholder="تطوير موقع إلكتروني"></div><div><label>الحالة</label><select id="projectStatus"><option value="planning">التخطيط</option><option value="in_progress">قيد التنفيذ</option><option value="review">مراجعة</option><option value="completed">مكتمل</option><option value="paused">متوقف</option></select><label>نسبة الإنجاز %</label><input id="projectProgress" type="number" min="0" max="100" value="0"><label>تاريخ التسليم</label><input id="projectDue" type="date"></div></div><label>وصف المشروع</label><textarea id="projectDescription" rows="2"></textarea><button onclick="createProject()">إنشاء المشروع</button><h3>المشاريع الحالية</h3><div class="scroll"><table><thead><tr><th>المشروع</th><th>العميل</th><th>الحالة</th><th>الإنجاز</th><th>التسليم</th><th>إجراءات</th></tr></thead><tbody id="projectsBody"></tbody></table></div></section>
+<section id="invoices" class="tab panel"><h2>إنشاء فاتورة للعميل</h2><p class="muted">يجب أن يكون العميل قد أنشأ حساباً في مساحة العميل بنفس البريد الإلكتروني.</p><div class="split"><div><label>بريد العميل</label><input id="invoiceEmail" type="email" placeholder="client@example.com"><label>المبلغ</label><input id="invoiceAmount" type="number" min="1" step="1" placeholder="15000"></div><div><label>العملة</label><select id="invoiceCurrency"><option>DZD</option><option>EUR</option><option>USD</option></select><label>تاريخ الاستحقاق (اختياري)</label><input id="invoiceDue" type="date"></div></div><label>وصف الفاتورة</label><textarea id="invoiceDescription" rows="2" placeholder="مثلاً: الدفعة الأولى لتطوير الموقع"></textarea><button onclick="createInvoice()">إنشاء وإرسال الفاتورة إلى حساب العميل</button><h3>الفواتير الصادرة</h3><div class="scroll"><table><thead><tr><th>رقم الفاتورة</th><th>العميل</th><th>المبلغ</th><th>الحالة</th><th>التاريخ</th></tr></thead><tbody id="invoicesBody"></tbody></table></div></section>
+<section id="payments" class="tab panel"><h2>مراجعة إشعارات الدفع</h2><p class="muted">راجع مرجع التحويل خارج الموقع قبل اعتماد الدفعة. الاعتماد يحدّث حالة الفاتورة.</p><div class="scroll"><table><thead><tr><th>العميل</th><th>الفاتورة</th><th>المبلغ</th><th>الطريقة والمرجع</th><th>الحالة</th><th>الإجراء</th></tr></thead><tbody id="paymentsBody"></tbody></table></div></section>
+
+<section id="prices" class="tab panel"><h2>الأسعار والخدمات</h2><p class="muted">كل سطر: اسم الخدمة | السعر | ملاحظة</p><textarea id="pricesText" rows="8" placeholder="تصميم موقع | ابتداءً من 15000 دج | السعر حسب التفاصيل"></textarea><button onclick="savePrices()">حفظ قائمة الأسعار</button></section>
+<section id="settings" class="tab panel"><h2>إعدادات عامة</h2><div class="split"><div><label>اسم الموقع</label><input id="siteName"><label>رقم الهاتف</label><input id="phone"><label>البريد الإلكتروني</label><input id="email" type="email"></div><div><label>رقم WhatsApp مع رمز الدولة</label><input id="whatsapp"><label>إعلان أعلى الموقع</label><textarea id="announcement" rows="3"></textarea><label><input id="maintenance" type="checkbox" style="width:auto"> تفعيل وضع الصيانة للزوار</label></div></div><button onclick="saveSettings()">حفظ الإعدادات</button><p class="muted">يتم تطبيق الاسم والإعلان وبيانات التواصل والأسعار على واجهة الزوار. عند تفعيل الصيانة، تظهر صفحة صيانة للزوار وتبقى لوحة الإدارة متاحة.</p></section>
+<section id="ai" class="tab panel"><h2>حالة RIOUX AI</h2><p class="muted">فحص اتصال واجهة المساعد. لا يتم عرض مفتاح API داخل لوحة الإدارة لحمايته.</p><div class="grid"><div class="stat"><span>حالة خدمة الذكاء الاصطناعي</span><b id="aiState">جارٍ الفحص…</b></div><div class="stat"><span>إصدار النظام</span><b id="systemVersion">—</b></div></div><p id="aiDetails" class="muted" aria-live="polite"></p><button class="secondary" type="button" onclick="checkAIStatus()">إعادة فحص AI</button><div class="subpanel" style="margin-top:16px"><h3>تفعيل الذكاء الاصطناعي الحقيقي</h3><p>أضف هذه الإعدادات إلى ملف <code>.env</code> بجانب <code>server.js</code>، ثم أعد تشغيل السيرفر. لا تضع المفتاح داخل HTML.</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#090611;padding:14px;border-radius:12px;color:#e9d5ff">AI_API_KEY=YOUR_PROVIDER_API_KEY
+AI_BASE_URL=https://api.openai.com/v1
+AI_MODEL=gpt-4o-mini</pre><p class="muted">بدون مفتاح صالح، يعمل المساعد بردود أساسية للموقع وليس محادثة AI توليدية.</p></div></section>
+<section id="reports" class="tab panel"><h2>ملخص النشاط</h2><button class="secondary" onclick="backupData()">تنزيل نسخة احتياطية JSON</button><div id="reportSummary" class="grid"></div><h3>آخر العمليات</h3><div id="auditList"></div></section>
+<div id="globalMsg" class="msg" aria-live="polite"></div></section></main>
+<script>
+const $=id=>document.getElementById(id);let DATA={orders:[],tickets:[],projects:[],prices:[],settings:{},audit:[],clients:[],invoices:[],payments:[]};
+async function api(url,opts={}){const r=await fetch(url,{...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok)throw Error(d.error||'حدث خطأ في الاتصال');return d}
+function say(m){$('globalMsg').textContent=m;setTimeout(()=>$('globalMsg').textContent='',4500)}
+function switchTab(id){document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.id===id));if(id==='ai')checkAIStatus();}
+async function login(){try{await api('/api/admin/login',{method:'POST',body:JSON.stringify({username:$('user').value,password:$('pass').value})});$('login').classList.add('hidden');$('app').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');await load()}catch(e){$('loginMsg').textContent=e.message}}
+async function logout(){try{await api('/api/admin/logout',{method:'POST'})}finally{location.reload()}}
+function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const states={received:'مستلم',review:'قيد المراجعة',working:'قيد التنفيذ',waiting:'بانتظار رد',done:'مكتمل',cancelled:'ملغي'};
+async function checkAIStatus(){try{const d=await api('/api/public/status');$('aiState').textContent=d.aiAvailable?'AI API مُهيّأ':'الوضع الأساسي';$('systemVersion').textContent=d.version||'—';$('aiDetails').textContent=d.aiAvailable?'تم العثور على مفتاح AI_API_KEY. جرّب المساعد من الصفحة الرئيسية.':'لم يتم ضبط AI_API_KEY؛ الواجهة تعمل بردود أساسية فقط. أضف المفتاح إلى .env ثم أعد تشغيل السيرفر.';}catch(e){$('aiState').textContent='غير متاح';$('aiDetails').textContent=e.message;}}
+async function load(){try{DATA=await api('/api/admin/data');DATA.settings=DATA.settings||{};DATA.audit=DATA.audit||[];$('countOrders').textContent=DATA.orders.length;$('activeOrders').textContent=DATA.orders.filter(x=>['received','review','working','waiting'].includes(x.status)).length;$('countTickets').textContent=DATA.tickets.filter(x=>x.status!=='closed').length;renderOverview();renderOrders();renderTickets();renderClients();renderPortfolio();renderProjects();renderPrices();renderSettings();renderReports();renderInvoices();renderPayments()}catch(e){say(e.message);if(e.message.includes('تسجيل'))logout()}}
+function renderOrders(){const q=$('orderSearch').value.toLowerCase();$('ordersBody').innerHTML=DATA.orders.slice().reverse().filter(o=>[o.reference,o.name,o.phone,o.service].join(' ').toLowerCase().includes(q)).map(o=>`<tr><td><b>${esc(o.reference)}</b><br><small>${esc(o.createdAt||'')}</small></td><td>${esc(o.name)}<br>${esc(o.phone)}</td><td>${esc(o.service)}<br><small>${esc(o.details)}</small></td><td>${esc(o.budget)}</td><td><select id="state-${esc(o.reference)}">${Object.entries(states).map(([k,v])=>`<option value="${k}" ${o.status===k?'selected':''}>${v}</option>`).join('')}</select></td><td><textarea id="note-${esc(o.reference)}" rows="2" placeholder="ملاحظة للإدارة فقط">${esc(o.adminNote||'')}</textarea></td><td class="actions"><button onclick="updateOrder('${esc(o.reference)}')">حفظ</button><button class="danger" onclick="deleteOrder('${esc(o.reference)}')">حذف</button></td></tr>`).join('')||'<tr><td colspan="7">لا توجد نتائج.</td></tr>'}
+async function updateOrder(reference){try{await api('/api/admin/orders',{method:'PATCH',body:JSON.stringify({reference,status:$('state-'+reference).value})});await api('/api/admin/orders/note',{method:'PATCH',body:JSON.stringify({reference,note:$('note-'+reference).value})});say('تم تحديث الطلب والملاحظة');await load()}catch(e){say(e.message)}}
+async function deleteOrder(reference){if(!confirm('حذف الطلب نهائياً؟'))return;try{await api('/api/admin/orders?reference='+encodeURIComponent(reference),{method:'DELETE'});say('تم حذف الطلب');await load()}catch(e){say(e.message)}}
+function renderTickets(){const q=$('ticketSearch').value.toLowerCase();$('ticketsBody').innerHTML=DATA.tickets.slice().reverse().filter(t=>[t.name,t.email,t.subject,t.message].join(' ').toLowerCase().includes(q)).map(t=>`<tr><td>${esc(t.name)}</td><td><b>${esc(t.subject)}</b><br>${esc(t.message)}</td><td>${esc(t.email)}</td><td><select id="ticket-${esc(t.id)}"><option value="open" ${t.status==='open'?'selected':''}>مفتوحة</option><option value="in_progress" ${t.status==='in_progress'?'selected':''}>قيد المعالجة</option><option value="closed" ${t.status==='closed'?'selected':''}>مغلقة</option></select></td><td><button onclick="updateTicket('${esc(t.id)}')">حفظ الحالة</button><button class="danger" onclick="deleteTicket('${esc(t.id)}')">حذف</button></td></tr>`).join('')||'<tr><td colspan="5">لا توجد تذاكر.</td></tr>'}
+async function updateTicket(id){try{await api('/api/admin/tickets',{method:'PATCH',body:JSON.stringify({id,status:$('ticket-'+id).value})});say('تم تحديث التذكرة');await load()}catch(e){say(e.message)}}
+async function deleteTicket(id){if(!confirm('حذف التذكرة؟'))return;try{await api('/api/admin/tickets?id='+encodeURIComponent(id),{method:'DELETE'});say('تم حذف التذكرة');await load()}catch(e){say(e.message)}}
+function renderPrices(){$('pricesText').value=(DATA.prices||[]).map(p=>`${p.service} | ${p.price} | ${p.note}`).join('\n')}
+async function savePrices(){try{const prices=$('pricesText').value.split('\n').filter(Boolean).map(line=>{const [service,price,note]=line.split('|').map(x=>x.trim());return{service,price,note}});await api('/api/admin/prices',{method:'PATCH',body:JSON.stringify({prices})});say('تم حفظ الأسعار')}catch(e){say(e.message)}}
+function renderSettings(){const s=DATA.settings||{};['siteName','phone','email','whatsapp','announcement'].forEach(k=>$(k).value=s[k]||'');$('maintenance').checked=!!s.maintenance}
+async function saveSettings(){try{const settings={};['siteName','phone','email','whatsapp','announcement'].forEach(k=>settings[k]=$(k).value);settings.maintenance=$('maintenance').checked;await api('/api/admin/settings',{method:'PATCH',body:JSON.stringify(settings)});say('تم حفظ الإعدادات')}catch(e){say(e.message)}}
+function renderReports(){const total=DATA.orders.length,done=DATA.orders.filter(o=>o.status==='done').length,cancel=DATA.orders.filter(o=>o.status==='cancelled').length;$('reportSummary').innerHTML=[['إجمالي الطلبات',total],['مكتملة',done],['ملغاة',cancel],['نسبة الإكمال',total?Math.round(done/total*100)+'%':'0%']].map(x=>`<div class="stat">${x[0]}<b>${x[1]}</b></div>`).join('');$('auditList').innerHTML=DATA.audit.slice(0,40).map(a=>`<p><span class="pill">${esc(a.action)}</span> ${esc(a.detail)} <small class="muted">${esc(a.at)}</small></p>`).join('')||'<p class="muted">لا يوجد سجل نشاط بعد.</p>'}
+function backupData(){const blob=new Blob([JSON.stringify(DATA,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rioux-admin-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function exportOrders(){const rows=[['reference','name','phone','service','details','budget','status','createdAt'],...DATA.orders.map(o=>[o.reference,o.name,o.phone,o.service,o.details,o.budget,o.status,o.createdAt])];const csv='\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='rioux-orders.csv';a.click();URL.revokeObjectURL(a.href)}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+$('pass').addEventListener('keydown',e=>{if(e.key==='Enter')login()});$('user').addEventListener('keydown',e=>{if(e.key==='Enter')$('pass').focus()});
+
+function renderClients(){const q=($('clientSearch')?.value||'').toLowerCase();const clients=DATA.clients||[];$('clientsBody').innerHTML=clients.slice().reverse().filter(c=>[c.name,c.email].join(' ').toLowerCase().includes(q)).map(c=>`<tr><td><b>${esc(c.name)}</b></td><td>${esc(c.email)}</td><td>${esc(c.createdAt||'—')}</td><td>${DATA.orders.filter(o=>o.clientId===c.id).length}</td><td>${(DATA.projects||[]).filter(p=>p.clientId===c.id).length}</td></tr>`).join('')||'<tr><td colspan="5">لا توجد حسابات مطابقة.</td></tr>';}
+function renderPortfolio(){const items=DATA.portfolio||[];$('portfolioList').innerHTML=items.slice().reverse().map(x=>{const image=/^https?:\/\//i.test(x.image||'')?`<a href="${esc(x.image)}" target="_blank" rel="noopener noreferrer">فتح الصورة</a>`:'';return `<article class="portfolio-item"><div><b>${esc(x.title)}</b><small>${esc(x.category||'بدون تصنيف')} · ${esc(x.description||'')}</small>${image}</div><button class="danger" onclick="deletePortfolio('${esc(x.id)}')">حذف</button></article>`}).join('')||'<p class="muted">لا توجد أعمال منشورة بعد.</p>'; }
+async function createPortfolio(){try{const body={title:$('portfolioTitle').value,category:$('portfolioCategory').value,image:$('portfolioImage').value,description:$('portfolioDescription').value};await api('/api/admin/portfolio',{method:'POST',body:JSON.stringify(body)});$('portfolioTitle').value=$('portfolioCategory').value=$('portfolioImage').value=$('portfolioDescription').value='';say('تمت إضافة العمل إلى المعرض');await load();}catch(e){say(e.message)}}
+async function deletePortfolio(id){if(!confirm('حذف هذا العمل من المعرض؟'))return;try{await api('/api/admin/portfolio?id='+encodeURIComponent(id),{method:'DELETE'});say('تم حذف العمل');await load()}catch(e){say(e.message)}}
+
+function renderOverview(){const active=DATA.orders.filter(x=>['received','review','working','waiting'].includes(x.status)).length;$('ovOrders').textContent=DATA.orders.length;$('ovActive').textContent=active;$('ovClients').textContent=(DATA.clients||[]).length;$('ovProjects').textContent=(DATA.projects||[]).length;$('ovInvoices').textContent=(DATA.invoices||[]).filter(x=>x.status!=='paid').length;$('ovPayments').textContent=(DATA.payments||[]).filter(x=>x.status==='pending').length;const labels={received:'مستلم',review:'قيد المراجعة',working:'قيد التنفيذ',waiting:'بانتظار رد',done:'مكتمل',cancelled:'ملغي'};$('recentOrders').innerHTML=DATA.orders.slice().reverse().slice(0,6).map(o=>`<tr><td><b>${esc(o.reference)}</b></td><td>${esc(o.name)}</td><td>${esc(o.service)}</td><td><span class="status-chip">${esc(labels[o.status]||o.status||'—')}</span></td></tr>`).join('')||'<tr><td colspan="4">لا توجد طلبات بعد.</td></tr>';}
+(async()=>{try{await api('/api/admin/session');$('login').classList.add('hidden');$('app').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');await load()}catch{}})();
+
+function renderInvoices(){const clients=DATA.clients||[];$('invoicesBody').innerHTML=(DATA.invoices||[]).slice().reverse().map(i=>{const c=clients.find(x=>x.id===i.clientId);return `<tr><td>${esc(i.number)}</td><td>${esc(c?.email||'')}</td><td>${Number(i.amount).toLocaleString('fr-DZ')} ${esc(i.currency)}</td><td>${esc(i.status)}</td><td>${esc(i.createdAt||'')}</td></tr>`}).join('')||'<tr><td colspan="5">لا توجد فواتير.</td></tr>'}
+function renderPayments(){$('paymentsBody').innerHTML=(DATA.payments||[]).slice().reverse().map(p=>{const c=(DATA.clients||[]).find(x=>x.id===p.clientId),i=(DATA.invoices||[]).find(x=>x.id===p.invoiceId);return `<tr><td>${esc(c?.email||'')}</td><td>${esc(i?.number||'')}</td><td>${Number(p.amount).toLocaleString('fr-DZ')}</td><td>${esc(p.method)}<br><small>${esc(p.reference)}</small></td><td>${esc(p.status)}</td><td>${p.status==='pending'?`<button onclick="reviewPayment('${esc(p.id)}','approved')">اعتماد</button><button class="danger" onclick="reviewPayment('${esc(p.id)}','rejected')">رفض</button>`:'—'}</td></tr>`}).join('')||'<tr><td colspan="6">لا توجد إشعارات دفع.</td></tr>'}
+async function createInvoice(){try{const invoice={email:$('invoiceEmail').value,amount:$('invoiceAmount').value,currency:$('invoiceCurrency').value,description:$('invoiceDescription').value,dueDate:$('invoiceDue').value};await api('/api/admin/invoices',{method:'POST',body:JSON.stringify(invoice)});say('تم إنشاء الفاتورة. ستظهر في مساحة العميل.');$('invoiceEmail').value=$('invoiceAmount').value=$('invoiceDescription').value=$('invoiceDue').value='';await load();}catch(e){say(e.message)}}
+async function reviewPayment(id,status){const msg=status==='approved'?'تأكيد أنك تحققت من التحويل واعتماد الدفعة؟':'رفض إشعار الدفع؟';if(!confirm(msg))return;try{await api('/api/admin/payments',{method:'PATCH',body:JSON.stringify({id,status})});say('تم تحديث إشعار الدفع');await load()}catch(e){say(e.message)}}
+
+
+const projectStates={planning:'التخطيط',in_progress:'قيد التنفيذ',review:'مراجعة',completed:'مكتمل',paused:'متوقف'};
+function renderProjects(){const rows=(DATA.projects||[]).slice().reverse();$('projectsBody').innerHTML=rows.map(p=>{const c=(DATA.clients||[]).find(x=>x.id===p.clientId);return `<tr><td><b>${esc(p.title)}</b><br><small>${esc(p.description||'')}</small></td><td>${esc(c?.email||'')}</td><td><select id="ps-${esc(p.id)}">${Object.entries(projectStates).map(([k,v])=>`<option value="${k}" ${p.status===k?'selected':''}>${v}</option>`).join('')}</select></td><td><input id="pp-${esc(p.id)}" type="number" min="0" max="100" value="${Number(p.progress)||0}" style="width:85px"></td><td>${esc(p.dueDate||'—')}</td><td class="actions"><button onclick="updateProject('${esc(p.id)}')">حفظ</button><button class="danger" onclick="deleteProject('${esc(p.id)}')">حذف</button></td></tr>`}).join('')||'<tr><td colspan="6">لا توجد مشاريع.</td></tr>'}
+async function createProject(){try{const body={email:$('projectEmail').value,title:$('projectTitle').value,description:$('projectDescription').value,status:$('projectStatus').value,progress:$('projectProgress').value,dueDate:$('projectDue').value};await api('/api/admin/projects',{method:'POST',body:JSON.stringify(body)});say('تم إنشاء المشروع وربطه بحساب العميل');$('projectEmail').value=$('projectTitle').value=$('projectDescription').value=$('projectDue').value='';await load()}catch(e){say(e.message)}}
+async function updateProject(id){try{await api('/api/admin/projects',{method:'PATCH',body:JSON.stringify({id,status:$('ps-'+id).value,progress:$('pp-'+id).value})});say('تم تحديث المشروع');await load()}catch(e){say(e.message)}}
+async function deleteProject(id){if(!confirm('حذف المشروع نهائياً؟'))return;try{await api('/api/admin/projects?id='+encodeURIComponent(id),{method:'DELETE'});say('تم حذف المشروع');await load()}catch(e){say(e.message)}}
+
+</script>
+<style id="rioux-motion-system-v20-6">
+:root {
+  --rx-motion-ease: cubic-bezier(.22,.75,.22,1);
+  --rx-motion-fast: 180ms;
+  --rx-motion-normal: 320ms;
+  --rx-motion-slow: 680ms;
+}
+html { scroll-behavior: smooth; }
+body, button, a, input, textarea, select, .btn, .card, .glass, .panel, .modal {
+  transition-timing-function: var(--rx-motion-ease);
+}
+button, a, .btn, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible, a:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible {
+  outline: 2px solid rgba(196,151,255,.88);
+  outline-offset: 3px;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  button, .btn, [role="button"] {
+    transition: transform var(--rx-motion-fast) var(--rx-motion-ease),
+                box-shadow var(--rx-motion-normal) var(--rx-motion-ease),
+                background-color var(--rx-motion-normal) var(--rx-motion-ease),
+                border-color var(--rx-motion-normal) var(--rx-motion-ease);
+  }
+  button:hover, .btn:hover, [role="button"]:hover {
+    transform: translateY(-2px);
+  }
+  button:active, .btn:active, [role="button"]:active {
+    transform: translateY(0) scale(.985);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+@media (max-width: 640px) {
+  html { scroll-behavior: auto; }
+}
+/* RIOUX V21 typography + responsive layout polish */
+:root{font-synthesis:none;text-rendering:optimizeLegibility}
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100% }
+body{font-family:"IBM Plex Sans Arabic",Arial,sans-serif;line-height:1.8}
+button,input,select,textarea{font-family:"IBM Plex Sans Arabic",Arial,sans-serif}
+h1,h2,h3,h4,h5,h6,.section-title{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;font-weight:800;letter-spacing:normal}
+p,li,label,small,.muted,.lead{font-family:"IBM Plex Sans Arabic",Arial,sans-serif}
+
+header,main{min-width:0}
+h1,h2,h3{line-height:1.45}
+td,th{line-height:1.8}
+input,textarea,select{line-height:1.7}
+@media(max-width:700px){main{width:min(100% - 24px,100%)}.panel{padding:15px}.tabs{overflow-x:auto;flex-wrap:nowrap}.tabs button{white-space:nowrap}}
+
+</style>
+
+</body></html>

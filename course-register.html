@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090511"><title>التسجيل في التكوين | RIOUX</title>
+<link rel="icon" href="/assets/rioux-logo.webp">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#fff;font-family:"IBM Plex Sans Arabic",sans-serif;background:radial-gradient(ellipse at 18% 15%,#6326a955,transparent 35%),radial-gradient(ellipse at 85% 70%,#a21caf33,transparent 38%),#08050f;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-30%;pointer-events:none;background:conic-gradient(from 0deg,transparent,#9333ea22,transparent,#db277722,transparent);filter:blur(70px);animation:ambient 22s linear infinite}
+@keyframes ambient{to{transform:rotate(360deg)}}
+a{color:inherit;text-decoration:none}.top{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(18px,5vw,64px);border-bottom:1px solid #ffffff16;background:#090511aa;backdrop-filter:blur(16px)}
+.brand{font-weight:900;letter-spacing:3px;color:#e9d5ff;display:flex;align-items:center;gap:10px}.brand img{width:38px;height:38px;object-fit:contain}.back{border:1px solid #ffffff2b;border-radius:999px;padding:9px 16px;color:#e9d5ff}
+main{position:relative;z-index:1;width:min(1050px,92%);margin:48px auto;display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:center}
+.intro,.formbox{border:1px solid #ffffff20;background:linear-gradient(145deg,#ffffff13,#ffffff05);backdrop-filter:blur(22px);border-radius:26px;box-shadow:0 24px 80px #0008,inset 0 1px #ffffff20;padding:clamp(22px,4vw,38px)}
+.kicker{color:#d8b4fe;letter-spacing:3px;font-size:12px;font-weight:800}.intro h1{font:900 clamp(32px,5vw,54px)/1.25 Alexandria,sans-serif;margin:15px 0}.intro h1 span{background:linear-gradient(100deg,#fff,#c084fc,#f0abfc);background-clip:text;color:transparent}.intro p{color:#c9b9d9;line-height:2}
+.scene{height:260px;display:grid;place-items:center;perspective:900px;overflow:hidden}.cube{width:126px;height:126px;position:relative;transform-style:preserve-3d;animation:cubeSpin 13s linear infinite}.face{position:absolute;inset:0;border:1px solid #e9d5ff99;background:linear-gradient(145deg,#c084fc55,#6b21a855);box-shadow:inset 0 0 35px #e9d5ff22,0 0 35px #a855f755;backdrop-filter:blur(6px)}.f1{transform:translateZ(63px)}.f2{transform:rotateY(180deg) translateZ(63px)}.f3{transform:rotateY(90deg) translateZ(63px)}.f4{transform:rotateY(-90deg) translateZ(63px)}.f5{transform:rotateX(90deg) translateZ(63px)}.f6{transform:rotateX(-90deg) translateZ(63px)}@keyframes cubeSpin{to{transform:rotateX(360deg) rotateY(720deg)}}
+.formbox h2{font:800 24px Alexandria;margin:0 0 8px}.muted{color:#bcaaca;margin:0 0 22px;font-size:14px}
+label{display:block;margin:14px 0 6px;color:#e9d5ff;font-weight:700;font-size:14px}input,select,textarea{width:100%;border:1px solid #a78bfa55;border-radius:12px;padding:13px 14px;background:#0d0818;color:white;font:inherit;outline:none}input:focus,select:focus,textarea:focus{border-color:#d8b4fe;box-shadow:0 0 0 3px #a855f733}textarea{min-height:105px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{width:100%;border:0;border-radius:999px;padding:14px;margin-top:20px;background:linear-gradient(100deg,#c084fc,#e879f9);color:#210c31;font:900 16px inherit;cursor:pointer;box-shadow:0 10px 35px #a855f744;transition:.25s}button:hover{transform:translateY(-3px);filter:brightness(1.1)}button:disabled{opacity:.6;cursor:wait}
+#result{min-height:26px;color:#e9d5ff;line-height:1.8;margin:14px 0 0}.price{display:inline-block;padding:6px 12px;border:1px solid #d8b4fe66;border-radius:999px;color:#e9d5ff;margin-top:8px}
+@media(max-width:760px){main{grid-template-columns:1fr;margin:24px auto}.intro{order:0}.formbox{order:1}.scene{height:180px}.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><img src="/assets/rioux-logo.webp" alt="">RIOUX</a><a class="back" href="/#courses">← العودة إلى الدورات</a></header>
+<main>
+<section class="intro"><div class="kicker">RIOUX ACADEMY · ENROLLMENT</div><h1>ابدأ رحلتك في <span>التكوين</span></h1><p>سجّل في الدورة التي اخترتها عبر استمارة مستقلة. سنراجع طلبك ونتواصل معك لتأكيد البرنامج والموعد وطريقة المتابعة.</p><div class="scene" aria-hidden="true"><div class="cube"><i class="face f1"></i><i class="face f2"></i><i class="face f3"></i><i class="face f4"></i><i class="face f5"></i><i class="face f6"></i></div></div><div class="price" id="coursePrice">السعر حسب الدورة</div></section>
+<section class="formbox"><h2>استمارة التسجيل</h2><p class="muted">املأ معلوماتك بدقة حتى نتمكن من التواصل معك.</p>
+<form id="enrollForm">
+<label for="course">الدورة المطلوبة</label><select id="course" required><option value="">اختر الدورة</option><option value="دورة تطوير مواقع الويب" data-price="5000">دورة تطوير مواقع الويب</option><option value="دورة تطوير Discord Bots" data-price="2000">دورة تطوير Discord Bots</option><option value="دورة تطوير Discord" data-price="2000">دورة تطوير Discord</option></select>
+<div class="two"><div><label for="name">الاسم الكامل</label><input id="name" autocomplete="name" required maxlength="120" placeholder="اسمك الكامل"></div><div><label for="phone">رقم الهاتف</label><input id="phone" type="tel" autocomplete="tel" required maxlength="40" placeholder="05 XX XX XX XX"></div></div>
+<label for="email">البريد الإلكتروني (اختياري)</label><input id="email" type="email" autocomplete="email" maxlength="180" placeholder="name@example.com">
+<label for="details">معلومات إضافية (اختياري)</label><textarea id="details" maxlength="3000" placeholder="هل لديك خبرة سابقة؟ ما الذي تريد تعلمه؟"></textarea>
+<button id="submitBtn" type="submit">إرسال طلب التسجيل</button><p id="result" role="status" aria-live="polite"></p>
+</form></section></main>
+<script>
+const $=id=>document.getElementById(id),params=new URLSearchParams(location.search),course=$('course');
+const requested=params.get('course');if(requested&&[...course.options].some(o=>o.value===requested))course.value=requested;
+function updatePrice(){const o=course.selectedOptions[0],p=o?.dataset.price;$('coursePrice').textContent=p?Number(p).toLocaleString('en-US')+' دج':'السعر حسب الدورة'}
+course.addEventListener('change',updatePrice);updatePrice();
+$('enrollForm').addEventListener('submit',async e=>{
+ e.preventDefault();const btn=$('submitBtn'),result=$('result');
+ const payload={name:$('name').value.trim(),phone:$('phone').value.trim(),email:$('email').value.trim(),service:'التسجيل في التكوين: '+course.value,details:'طلب تسجيل في دورة تكوين RIOUX.\nالدورة: '+course.value+'\nمعلومات إضافية: '+$('details').value.trim(),budget:course.selectedOptions[0]?.dataset.price||''};
+ if(!course.value){result.textContent='يرجى اختيار الدورة.';return}
+ btn.disabled=true;btn.textContent='جارٍ إرسال التسجيل...';result.textContent='';
+ try{const r=await fetch('/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok||!d.reference)throw Error(d.error||'تعذر إرسال التسجيل.');
+ result.textContent='تم تسجيل طلبك بنجاح. رقم التسجيل: '+d.reference+' — سيتم التواصل معك لتأكيد التفاصيل.';
+ const message='طلب تسجيل في تكوين RIOUX\nالاسم: '+payload.name+'\nالهاتف: '+payload.phone+'\nالبريد: '+(payload.email||'غير محدد')+'\nالدورة: '+course.value+'\nالسعر: '+payload.budget+' دج\nرقم التسجيل: '+d.reference;
+ const w=window.open('https://wa.me/213551313599?text='+encodeURIComponent(message),'_blank','noopener');
+ if(!w)result.textContent+=' يمكنك إرسال التفاصيل عبر WhatsApp من زر التواصل في الموقع.';
+ e.target.reset();updatePrice();
+ }catch(err){result.textContent=err.message||'حدث خطأ. حاول مرة أخرى.'}
+ finally{btn.disabled=false;btn.textContent='إرسال طلب التسجيل'}
+});
+</script>
+</body></html>

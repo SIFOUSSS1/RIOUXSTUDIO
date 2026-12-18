@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08090d"><meta name="description" content="RIOUX 3D Showcase — interactive cinematic 3D models and effects.">
+<title>RIOUX Studio — 3D Showcase</title>
+<link rel="icon" type="image/webp" href="/assets/rioux-logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08090d;--panel:#11151d;--line:#ffffff20;--text:#f8f2ff;--muted:#b7a9c9;--violet:#b77aff;--cyan:#e2c5ff;--pink:#9b5de5;--gold:#d7b0ff}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 35%,#241333 0,#100a19 42%,#08050e 100%);color:var(--text);font-family:Cairo,system-ui,sans-serif;overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit}.top{position:relative;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px clamp(16px,4vw,54px);border-bottom:1px solid #ffffff12;background:#08090d99;backdrop-filter:blur(18px)}.brand{display:flex;align-items:center;gap:12px;font:700 18px 'Space Grotesk',sans-serif;letter-spacing:2px}.brand img{width:42px;height:42px;object-fit:contain;filter:drop-shadow(0 0 16px #b77aff)}.back{border:1px solid var(--line);border-radius:999px;padding:9px 17px;background:#ffffff0b;color:#fff}.back:hover{background:#8f36c8}.intro{text-align:center;padding:44px 16px 8px}.eyebrow{color:#d6a8ff;font:700 11px 'Space Grotesk',sans-serif;letter-spacing:4px}.intro h1{font-size:clamp(32px,6vw,64px);line-height:1.1;margin:12px 0;background:linear-gradient(100deg,#fff,#d7a5ff 45%,#e879f9);background-clip:text;-webkit-background-clip:text;color:transparent}.intro p{max-width:700px;margin:0 auto;color:var(--muted);font-size:15px}.stage-wrap{width:min(1120px,calc(100% - 28px));margin:26px auto 22px}.stage{height:min(570px,64vw);min-height:390px;position:relative;overflow:hidden;border:1px solid #ffffff1c;border-radius:30px;background:radial-gradient(ellipse at 50% 48%,#39204f55,transparent 35%),radial-gradient(ellipse at 50% 110%,#39204f50,transparent 45%),linear-gradient(145deg,#1a102b,#08090d 70%);box-shadow:0 35px 100px #0009,inset 0 0 60px #b77aff0b;perspective:1100px;touch-action:pan-y}.stage:before,.stage:after{content:"";position:absolute;border:1px solid #e2c5ff1c;border-radius:50%;width:70%;height:70%;left:15%;top:15%;transform:rotateX(72deg);box-shadow:0 0 70px #b77aff22;pointer-events:none}.stage:after{width:92%;height:92%;left:4%;top:4%;transform:rotateY(68deg) rotateX(12deg);border-color:#e2c5ff14}.stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}.model-space{position:absolute;inset:0;display:grid;place-items:center;transform-style:preserve-3d;pointer-events:none;z-index:1}.model{position:relative;width:250px;height:250px;transform-style:preserve-3d;will-change:transform;pointer-events:none;filter:drop-shadow(0 25px 40px #0008)}.model .glow{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,#b77aff55,transparent 68%);filter:blur(18px);transform:translateZ(-70px) scale(1.7)}
+/* Energy orb */
+.orb .body{position:absolute;inset:50px;border-radius:50%;background:radial-gradient(circle at 30% 24%,#fff 0 2%,#e9d5ff 4%,#b86aff 17%,#54218d 48%,#140a28 78%);box-shadow:inset -20px -22px 35px #05020e, inset 8px 7px 18px #fff8,0 0 30px #d58aff,0 0 90px #923bff99;transform:translateZ(22px)}.orb .band{position:absolute;inset:20px;border:2px solid #e2bdffcc;border-radius:50%;transform:rotateX(68deg) rotateZ(24deg);box-shadow:0 0 20px #b77affaa;animation:spin 9s linear infinite}.orb .band.b2{inset:2px;border-color:#d8b4feaa;transform:rotateY(68deg) rotateX(12deg);animation-duration:13s;animation-direction:reverse}.orb .band.b3{inset:35px;border-style:dashed;border-color:#ff9ce7aa;transform:rotateX(75deg) rotateY(28deg);animation-duration:17s}.orb .spark{position:absolute;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 22px 8px #8eeaff;top:22px;right:32px;transform:translateZ(90px)}
+/* Saturn */
+.planet .body{position:absolute;inset:58px;border-radius:50%;background:radial-gradient(circle at 28% 24%,#fff2c9,#f3b66a 13%,#a64d7c 42%,#3d1a66 74%,#120a20);box-shadow:inset -24px -20px 35px #090514,0 0 48px #f0a4ff77;transform:translateZ(30px)}.planet .stripe{position:absolute;inset:95px 40px;border:8px solid #ffd69a77;border-left-color:#fff0;border-right-color:#fff0;border-radius:50%;transform:rotateX(70deg) rotateZ(-18deg) translateZ(34px)}.planet .ring{position:absolute;inset:23px -42px;border:18px solid #f7c58caa;border-top-color:#fff1e1;border-bottom-color:#9e6ebd99;border-radius:50%;transform:rotateX(72deg) rotateZ(-20deg);box-shadow:0 0 20px #f2c5ff55;animation:orbit 12s linear infinite}.planet .ring.r2{inset:8px -58px;border-width:3px;border-color:#d8b4fe99;transform:rotateX(72deg) rotateZ(22deg);animation-duration:18s;animation-direction:reverse}
+/* Crystal */
+.crystal{width:210px;height:280px}.crystal .gem{position:absolute;inset:0;transform-style:preserve-3d;animation:float 5s ease-in-out infinite}.crystal .face{position:absolute;left:50%;top:50%;width:118px;height:180px;margin:-90px 0 0 -59px;clip-path:polygon(50% 0,100% 28%,82% 100%,18% 100%,0 28%);background:linear-gradient(145deg,#e9d4ffdd,#b77aff99 42%,#291047dd);border:1px solid #fff8;box-shadow:inset 0 0 35px #fff5;backface-visibility:visible}.crystal .f1{transform:translateZ(45px) rotateY(0deg)}.crystal .f2{transform:rotateY(72deg) translateZ(45px)}.crystal .f3{transform:rotateY(144deg) translateZ(45px)}.crystal .f4{transform:rotateY(216deg) translateZ(45px)}.crystal .f5{transform:rotateY(288deg) translateZ(45px)}.crystal .base{position:absolute;left:50%;top:72%;width:210px;height:70px;margin-left:-105px;border:2px solid #9feaff99;border-radius:50%;transform:rotateX(75deg) translateZ(-50px);box-shadow:0 0 28px #8beaff55}
+/* Droid */
+.droid{width:260px;height:290px}.droid .head{position:absolute;left:50%;top:30px;width:150px;height:130px;margin-left:-75px;border-radius:42px 42px 34px 34px;background:linear-gradient(135deg,#f3eaff,#a88bc7 30%,#35204d 72%);border:2px solid #f1d9ff;box-shadow:inset -12px -12px 22px #130a20,0 0 35px #b76aff88;transform:translateZ(38px) rotateX(-4deg)}.droid .visor{position:absolute;left:15px;right:15px;top:42px;height:38px;border-radius:22px;background:linear-gradient(90deg,#10192c,#193d5b,#080c18);box-shadow:0 0 18px #67eaff99,inset 0 0 12px #73dfff77}.droid .eye{position:absolute;top:12px;width:13px;height:13px;border-radius:50%;background:#b6f7ff;box-shadow:0 0 16px 5px #4bdcff}.droid .eye:first-child{left:24px}.droid .eye:last-child{right:24px}.droid .ear{position:absolute;top:75px;width:24px;height:48px;border-radius:9px;background:linear-gradient(90deg,#38244f,#c6a4e9);border:1px solid #e6caff}.droid .ear.left{left:-18px}.droid .ear.right{right:-18px}.droid .neck{position:absolute;left:50%;top:155px;width:56px;height:32px;margin-left:-28px;background:linear-gradient(90deg,#302044,#d6b5f2,#39214f);transform:translateZ(18px)}.droid .body{position:absolute;left:50%;top:180px;width:174px;height:90px;margin-left:-87px;border-radius:28px 28px 18px 18px;background:linear-gradient(145deg,#d8c2ee,#674b83 45%,#20142f);border:1px solid #f0dcff;box-shadow:inset -14px -12px 20px #10071a,0 0 25px #b77aff66;transform:translateZ(18px)}.droid .chest{position:absolute;left:50%;top:22px;width:44px;height:30px;margin-left:-22px;border-radius:9px;background:#0a1220;border:1px solid #9aeaff;box-shadow:0 0 20px #5eeaff88}
+.model-label{position:absolute;bottom:24px;left:28px;color:#d9c8ef;font:700 10px 'Space Grotesk',sans-serif;letter-spacing:3px;direction:ltr}.hint{position:absolute;bottom:22px;right:28px;color:#bbaacb;font-size:12px}.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px auto}.controls button,.action{border:1px solid #ffffff26;border-radius:999px;padding:10px 18px;color:#eee;background:#ffffff0b;cursor:pointer;transition:.25s}.controls button:hover,.controls button.active,.action.primary{background:linear-gradient(110deg,#7440a8,#7440a8);border-color:#e2c5ff;box-shadow:0 8px 28px #873bc755}.action:focus-visible,.controls button:focus-visible,.back:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}.tools{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:8px auto 24px}.specs{width:min(920px,calc(100% - 28px));margin:0 auto 60px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.spec{border:1px solid var(--line);background:#ffffff08;border-radius:18px;padding:18px;text-align:center}.spec b{display:block;color:#fff;font:700 18px 'Space Grotesk',sans-serif}.spec span{color:var(--muted);font-size:12px}.foot{text-align:center;color:#8f819f;padding:0 16px 26px;font-size:12px}
+@keyframes spin{to{transform:rotateX(68deg) rotateZ(384deg)}}@keyframes orbit{to{transform:rotateX(72deg) rotateZ(340deg)}}@keyframes float{0%,100%{transform:translateY(0) rotateY(-8deg)}50%{transform:translateY(-16px) rotateY(12deg)}}@keyframes pulse{0%,100%{filter:drop-shadow(0 0 16px #ad59ff)}50%{filter:drop-shadow(0 0 45px #7beaff)}}.stage[data-model="orb"] .model{animation:pulse 4s ease-in-out infinite}.stage[data-model="crystal"] .model{animation:float 6s ease-in-out infinite}.stage[data-model="droid"] .model{animation:float 5s ease-in-out infinite}
+@media(max-width:700px){.top{padding:12px 16px}.intro{padding-top:32px}.stage{height:460px;min-height:420px}.model{transform:scale(.84)}.stage .model{transform-origin:center}.hint{right:14px;bottom:14px}.model-label{left:14px;bottom:14px}.specs{grid-template-columns:1fr;gap:8px}.spec{padding:12px}.stage:before{width:90%;left:5%}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Shared RIOUX mauve visual system */
+:root{--violet:#b77aff;--cyan:#e0c6ff;--pink:#9b5de5;--gold:#d7b0ff;--text:#fbf7ff;--muted:#c0b2ce}
+body{background:radial-gradient(ellipse at 50% 35%,#28163b 0,#100a19 46%,#08050e 100%)}
+.top{background:#100a19cc}
+.back:hover{background:#7440a8}
+.stage{background:radial-gradient(ellipse at 50% 48%,#9b5de555,transparent 35%),radial-gradient(ellipse at 50% 110%,#5a347650,transparent 45%),linear-gradient(145deg,#211333,#08090d 70%)}
+
+body{background-size:180% 180%;animation:showcaseAmbient 22s ease-in-out infinite alternate}
+@keyframes showcaseAmbient{from{background-position:0% 30%}to{background-position:100% 70%}}
+.intro h1{background-size:260% 260%;animation:showcaseFlow 10s ease-in-out infinite alternate}
+@keyframes showcaseFlow{from{background-position:0% 50%}to{background-position:100% 50%}}
+@keyframes showcaseAura{0%,100%{opacity:.18;transform:scale(.94) rotate(0)}50%{opacity:.42;transform:scale(1.08) rotate(8deg)}}
+.stage{border-color:#c084fc55;box-shadow:0 35px 100px #0009,0 0 45px #a855f722,inset 0 0 75px #b77aff12;transition:box-shadow .5s,border-color .5s}
+.stage:hover{border-color:#e9b8ff99;box-shadow:0 42px 110px #000b,0 0 65px #b77aff44,inset 0 0 95px #b77aff20}
+.intro h1{background-image:linear-gradient(100deg,#fff,#d7a5ff 32%,#a855f7 62%,#f0abfc 82%,#fff);background-size:260% 260%;filter:drop-shadow(0 0 18px #a855f744)}
+.model .glow{animation:showcaseAura 7s ease-in-out infinite}
+.spec{transition:transform .35s,box-shadow .35s,border-color .35s}
+.spec:hover{transform:translateY(-5px) rotateX(3deg);border-color:#d8b4fe77;box-shadow:0 18px 38px #0008,0 0 24px #a855f722}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* V20.1 showcase — cohesive mauve / neon-purple palette */
+:root{--violet:#c084fc;--cyan:#e4c8ff;--pink:#a855f7;--gold:#d8b4fe}
+body{background-color:#08050e;background-image:radial-gradient(ellipse at 18% 12%,#7c3aed2b,transparent 35%),radial-gradient(ellipse at 85% 65%,#c026d322,transparent 32%),linear-gradient(145deg,#08050e,#12091d 55%,#07040c);background-size:170% 170%;animation:showcaseAmbient 26s ease-in-out infinite alternate}
+.stage{border-color:#c084fc55;background:radial-gradient(ellipse at 50% 48%,#9b5de555,transparent 35%),radial-gradient(ellipse at 50% 110%,#5a347650,transparent 45%),linear-gradient(145deg,#211333,#08050e 72%);box-shadow:0 35px 100px #000b,0 0 55px #8b35e82b,inset 0 0 80px #c084fc14}
+.stage:before,.stage:after{border-color:#d8b4fe35;box-shadow:0 0 46px #a855f72b}
+.orb .spark{background:#fff;box-shadow:0 0 22px 8px #d8b4fe}
+.planet .body{background:radial-gradient(circle at 28% 24%,#fff0ff,#e6b8ff 13%,#a855f7 42%,#4a236f 74%,#120a20);box-shadow:inset -24px -20px 35px #090514,0 0 48px #c084fc77}
+.planet .stripe{border-color:#e7c9ff77;border-left-color:#fff0;border-right-color:#fff0}
+.planet .ring{border-color:#d8b4feaa;border-top-color:#fff1ff;border-bottom-color:#8b5cf699;box-shadow:0 0 24px #c084fc55}
+.controls button:hover,.controls button.active,.action.primary{background:linear-gradient(110deg,#7c3aed,#c084fc,#a855f7);background-size:200% 200%;border-color:#e9d5ff;box-shadow:0 8px 28px #873bc766}
+.spec{border-color:#c084fc2e;background:linear-gradient(145deg,#1a1226aa,#0b0812aa);backdrop-filter:blur(12px)}
+@keyframes showcaseAmbient{0%{background-position:0% 25%}100%{background-position:100% 75%}}
+@media(prefers-reduced-motion:reduce){body{animation:none}}
+
+
+</style>
+<style id="rioux-v20-3-white-mauve">
+/* V20.3 WHITE + MAUVE redesign: pearlescent studio, silk-wave motion */
+:root{--bg:#fbf9ff;--green:#9b68c8;--green2:#74439e;--accent-hot:#c18bdc;--accent-soft:#eadcf5;--text:#30243a;--muted:#796d83;--glass:linear-gradient(135deg,rgba(255,255,255,.94),rgba(249,243,255,.78));--edge:rgba(145,101,177,.22);--theme-a:#9b68c8;--theme-b:#eadcf5;--theme-c:#c18bdc;--theme-d:#70448e;--theme-glow:rgba(155,104,200,.22)}
+html,body{background:#fbf9ff!important;color:#30243a!important}
+body{background-image:radial-gradient(ellipse at 10% 12%,#eadcf5 0,transparent 34%),radial-gradient(ellipse at 88% 48%,#f4eafa 0,transparent 36%),linear-gradient(135deg,#fff 0%,#fbf8ff 48%,#f4edf9 100%)!important;background-size:180% 180%;animation:pearlCanvas 24s ease-in-out infinite alternate!important}
+@keyframes pearlCanvas{0%{background-position:0% 0%}50%{background-position:70% 35%}100%{background-position:100% 100%}}
+.orbs{opacity:.58}.orb{filter:blur(86px);opacity:.2!important}.o1{background:#c9a8df!important}.o2{background:#eee2f7!important}.o3{background:#d8c0e9!important}
+.glass,.card,.tool-card,.stat,.info,.portal-item,.portal-stat,.spec{background:rgba(255,255,255,.78)!important;border-color:#ddcce9!important;color:#30243a!important;box-shadow:0 18px 55px rgba(91,58,115,.10),inset 0 1px 0 #fff!important;backdrop-filter:blur(22px) saturate(145%)}
+nav,.tabbar{background:rgba(255,255,255,.86)!important;border:1px solid #e6d9ef!important;box-shadow:0 12px 36px #74528b18!important;color:#30243a!important}
+.links a,.tabbar a,.seg button,.line,.social .soc,label{color:#51445d!important}
+.lead,.sub,.card p,.tool-card p,.stat span,.info p,.note,.map-top small,.map-note,.foot,.hint,.spec span{color:#796d83!important}
+h1,h2,h3,h4,strong,.brand,.price,.stat b,.info h3,.section .head{color:#392a45}
+h1 em,.brand span,.price,.stat b,.ico,.service-tools>span{background:linear-gradient(110deg,#76508f,#bd91d5,#8d62ac,#d5b8e5);background-size:240% 240%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:silkInk 8s ease-in-out infinite alternate}
+@keyframes silkInk{to{background-position:100% 50%;filter:drop-shadow(0 5px 12px #b994d455)}}
+.btn:not(.ghost),.seg button.on,.controls button.active,.action.primary{background:linear-gradient(115deg,#76508f,#a77bc0,#d6bee5)!important;color:#fff!important;box-shadow:0 10px 26px #9b68c833!important}
+.btn.ghost,.clear-search,.map-mode,.controls button,.action,.rioux-motion-toggle{background:#fff!important;color:#604873!important;border:1px solid #dfcce9!important}
+input,select,textarea{background:#fff!important;color:#392a45!important;border:1px solid #dfcce9!important;box-shadow:inset 0 1px 3px #6d4c8010!important}input::placeholder,textarea::placeholder{color:#a093aa!important}select option{background:#fff;color:#392a45}
+.float-tag{background:#fff!important;color:#674a7a!important;border:1px solid #dfcce9!important;box-shadow:0 12px 35px #75518b20!important}
+#introLoader{background:radial-gradient(ellipse at center,#fff 0%,#f4eafa 56%,#e8d9f1 100%)!important;color:#392a45!important}#introLoader small{color:#806a91!important}.loader-word{color:#392a45!important}.loader-line{background:#e8d9f1!important}.loader-line i{background:linear-gradient(90deg,#8e65aa,#fff,#c5a4da)!important}
+.assistant-panel{background:rgba(255,255,255,.97)!important;color:#392a45!important;border-color:#dfcce9!important;box-shadow:0 18px 70px #75518b25!important}.assistant-head strong,.assistant-msg{color:#51405f!important}.assistant-msg{background:#f4edf8!important}
+#riouxThemeToggle{background:linear-gradient(115deg,#76508f,#b18ac8)!important;color:#fff!important;border-color:#dfcce9!important}#riouxThemePanel{background:#fffF!important;border-color:#dfcce9!important;box-shadow:0 18px 60px #75518b25!important}#riouxThemePanel strong{color:#392a45!important}#riouxThemePanel small{color:#796d83!important}
+#scrollProgress{background:#76508f18!important}#scrollProgress i{background:linear-gradient(90deg,#76508f,#d6bee5,#9b68c8)!important;box-shadow:0 0 14px #b18ac8!important}
+#fxCanvas{opacity:.16!important}body:after{opacity:.025!important;mix-blend-mode:multiply!important}
+.stage:before,.stage:after{border-color:#b18ac855!important;filter:drop-shadow(0 0 18px #b18ac855)!important}
+.card:after,.tool-card:after{background:linear-gradient(120deg,transparent 15%,#b18ac833 48%,transparent 72%)!important}
+.section .head h2:after{background:linear-gradient(90deg,#76508f,#d6bee5)!important;box-shadow:0 0 15px #b18ac855!important}
+.orbs:after{content:"";position:absolute;inset:-30%;pointer-events:none;background:conic-gradient(from 0deg at 50% 50%,transparent,#c7a5dc18,transparent,#eadcf544,transparent);filter:blur(50px);animation:silkVeil 32s linear infinite}
+@keyframes silkVeil{to{transform:rotate(360deg) scale(1.1)}}
+.reveal{transition:opacity .95s ease,transform 1s cubic-bezier(.16,1,.3,1),filter .95s ease!important}.logo-card{animation:pearlFloat 8s ease-in-out infinite!important}@keyframes pearlFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-18px) rotate(1.5deg)}}
+
+</style>
+<style>
+
+/* Motion-only polish: preserve current showcase colors and 3D stage */
+@keyframes riouxShowcaseGradientFlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.intro h1,.eyebrow,.controls button.active,.action.primary{
+ background-size:220% 220%!important;
+ animation:riouxShowcaseGradientFlow 10s ease-in-out infinite!important;
+}
+.stage{animation:riouxStageGlow 12s ease-in-out infinite alternate}
+@keyframes riouxStageGlow{from{box-shadow:0 28px 75px rgba(0,0,0,.45),inset 0 0 48px rgba(168,85,247,.05)}to{box-shadow:0 32px 82px rgba(0,0,0,.52),inset 0 0 72px rgba(168,85,247,.13)}}
+@media(prefers-reduced-motion:reduce){.intro h1,.eyebrow,.controls button.active,.action.primary,.stage{animation:none!important}}
+
+</style>
+<style id="rioux-v20-5-showcase-3d">
+/* RIOUX V20.5 — cinematic dark violet + interactive 3D */
+:root{--bg:#05020b;--text:#f8f5ff;--muted:#b8acc8;--theme-a:#a855f7;--theme-b:#d8b4fe;--theme-c:#e879f9;--theme-d:#4c1d95;--theme-glow:rgba(168,85,247,.38);--glass:linear-gradient(135deg,rgba(42,25,62,.82),rgba(14,8,24,.72));--edge:rgba(216,180,254,.25)}
+html,body{background:#05020b!important;color:#f8f5ff!important}
+body{background-image:radial-gradient(ellipse at 86% 5%,rgba(126,34,206,.38),transparent 32%),radial-gradient(ellipse at 7% 44%,rgba(88,28,135,.34),transparent 34%),radial-gradient(ellipse at 65% 100%,rgba(112,26,117,.18),transparent 35%),linear-gradient(145deg,#05020b 0%,#090312 48%,#05020b 100%)!important;background-size:180% 180%;animation:riouxNightFlow 24s ease-in-out infinite alternate!important;perspective:1400px}
+@keyframes riouxNightFlow{0%{background-position:0 0}100%{background-position:100% 100%}}
+.orbs{opacity:.9!important}.orb{filter:blur(90px)!important;opacity:.42!important}.o1{background:#7e22ce!important}.o2{background:#4c1d95!important}.o3{background:#c026d3!important}
+.glass,.card,.tool-card,.stat,.info,.portal-item,.portal-stat,.spec,.service-card,.feature,.price-card{background:linear-gradient(145deg,rgba(42,25,62,.84),rgba(13,8,23,.82))!important;border:1px solid rgba(216,180,254,.25)!important;color:#f8f5ff!important;box-shadow:0 24px 65px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.12),0 0 28px rgba(126,34,206,.10)!important;backdrop-filter:blur(22px) saturate(145%)}
+nav,.tabbar,header.top{background:rgba(10,5,18,.84)!important;border-color:#a855f744!important;color:#fff!important;backdrop-filter:blur(22px)}
+h1,h2,h3,h4,strong,.brand,.section .head{color:#fbf8ff!important}.lead,.sub,.card p,.tool-card p,.stat span,.info p,.note,.foot,.hint,.spec span,.muted{color:#c0b2ce!important}
+h1 em,.brand span,.price,.stat b,.ico,.service-tools>span{background:linear-gradient(100deg,#fff,#d8b4fe 35%,#a855f7 65%,#f0abfc);background-size:240% 240%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:riouxNeonText 7s ease-in-out infinite alternate}
+@keyframes riouxNeonText{to{background-position:100% 50%;filter:drop-shadow(0 0 12px #a855f766)}}
+.btn:not(.ghost),.seg button.on,.controls button.active,.action.primary{background:linear-gradient(115deg,#6d28d9,#a855f7,#c026d3)!important;color:#fff!important;border:1px solid #d8b4fe66!important;box-shadow:0 10px 30px #7e22ce55,0 0 22px #a855f733!important}
+.btn.ghost,.clear-search,.map-mode,.controls button,.action,.rioux-motion-toggle{background:#1a1027!important;color:#eadcff!important;border:1px solid #c084fc55!important}
+input,select,textarea{background:#10091b!important;color:#fff!important;border:1px solid #a855f755!important}input::placeholder,textarea::placeholder{color:#a99ab8!important}
+.float-tag{background:#160d22!important;color:#f2e7ff!important;border:1px solid #c084fc66!important;box-shadow:0 12px 35px #0008,0 0 22px #9333ea33!important}
+#introLoader{background:radial-gradient(ellipse at center,#1a0d2b,#05020b 75%)!important;color:#fff!important}#introLoader small,.loader-word{color:#f8f5ff!important}
+#riouxThemePanel{background:#10091bf5!important;border-color:#c084fc66!important}#riouxThemePanel strong{color:#fff!important}#riouxThemePanel small{color:#c0b2ce!important}
+/* Perspective cards */
+.card,.tool-card,.glass,.info,.stat,.portal-item,.portal-stat,.spec,.service-card,.feature,.price-card{transform-style:preserve-3d;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s!important;will-change:transform}
+.card:hover,.tool-card:hover,.glass:hover,.info:hover,.stat:hover,.portal-item:hover,.portal-stat:hover,.spec:hover,.service-card:hover,.feature:hover,.price-card:hover{border-color:#d8b4fe99!important;box-shadow:0 28px 70px #0009,0 0 36px #9333ea33,inset 0 1px 0 #fff2!important}
+.card:after,.tool-card:after{background:linear-gradient(115deg,transparent 18%,#d8b4fe22 48%,transparent 78%)!important}
+#fxCanvas{opacity:.38!important}body:after{opacity:.05!important;mix-blend-mode:screen!important}
+@media(max-width:700px){.card,.tool-card,.glass,.info,.stat,.portal-item,.portal-stat,.spec,.service-card,.feature,.price-card{transform:none!important;will-change:auto}}
+@media(prefers-reduced-motion:reduce){body{animation:none!important}.card,.tool-card,.glass,.info,.stat,.portal-item,.portal-stat,.spec,.service-card,.feature,.price-card{transition:none!important;transform:none!important}}
+</style>
+<style id="rioux-showcase-smooth-motion-v206">
+#stage{perspective:900px}
+#modelSpace{transition:transform .42s cubic-bezier(.2,.7,.2,1)!important;will-change:transform}
+.model,.model .body,.model .ring,.model .band,.model .gem,.model .head{animation-duration:18s!important;animation-timing-function:ease-in-out!important}
+.glow{opacity:.42!important;filter:blur(30px)!important}
+.controls button,.tools button,.back{transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease!important}
+.controls button:hover,.tools button:hover,.back:hover{transform:translateY(-1px)!important}
+@media(prefers-reduced-motion:reduce){#modelSpace{transition:none!important}}
+</style>
+
+<style id="rioux-v23-2-showcase-depth">
+@media(prefers-reduced-motion:no-preference){
+ .stage{isolation:isolate;box-shadow:0 35px 100px #0009,inset 0 0 60px #b77aff0b,0 0 55px #9333ea18}
+ .stage:before{animation:rxStageOrbit 24s linear infinite}
+ .stage:after{animation:rxStageOrbit 32s linear infinite reverse}
+ .model{filter:drop-shadow(0 28px 45px #000a) drop-shadow(0 0 22px #a855f755)}
+ .intro h1{text-shadow:0 0 42px #c084fc33}
+}
+@keyframes rxStageOrbit{to{rotate:360deg}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="/"><img src="/assets/rioux-logo.webp" alt="RIOUX"><span>RIOUX <span style="color:#c68bff">STUDIO</span></span></a><a class="back" href="/">← العودة للموقع</a></header>
+<main>
+<section class="intro"><div class="eyebrow">INTERACTIVE DIGITAL EXPERIENCE</div><h1>ENTER THE 3D UNIVERSE</h1><p>اكتشف مجسمات RIOUX ثلاثية الأبعاد. بدّل النماذج، حرّك المشهد بالماوس أو بإصبعك، وفعّل التأثيرات السينمائية.</p></section>
+<div class="stage-wrap">
+ <div class="stage" id="stage" data-model="orb" aria-label="مشهد ثلاثي الأبعاد تفاعلي">
+  <canvas class="stars" id="stars" aria-hidden="true"></canvas>
+  <div class="model-space" id="modelSpace">
+   <div class="model orb" id="model"><div class="glow"></div><div class="body"></div><div class="band"></div><div class="band b2"></div><div class="band b3"></div><i class="spark"></i></div>
+  </div>
+  <div class="model-label" id="modelLabel">01 / NEBULA CORE</div><div class="hint">اسحب لتحريك المجسم ✦</div>
+ </div>
+ <div class="controls" role="group" aria-label="اختيار المجسم">
+  <button class="active" data-kind="orb" type="button">Nebula Core</button><button data-kind="planet" type="button">Saturn X</button><button data-kind="crystal" type="button">Prism Crystal</button><button data-kind="droid" type="button">AI Droid</button>
+ </div>
+ <div class="tools"><button class="action primary" id="autoRotate" type="button">إيقاف الدوران</button><button class="action" id="burst" type="button">انفجار ضوئي ✧</button><button class="action" id="reset" type="button">إعادة ضبط المشهد</button></div>
+</div>
+<section class="specs"><div class="spec"><b>04</b><span>مجسمات تفاعلية</span></div><div class="spec"><b>360°</b><span>تحكم بالحركة والدوران</span></div><div class="spec"><b>LIVE FX</b><span>نجوم وتأثيرات ضوئية</span></div></section>
+</main><footer class="foot">© 2026 RIOUX DEVELOPER · 3D SHOWCASE EXPERIENCE</footer>
+<script>
+(()=>{
+ const stage=document.getElementById('stage'),space=document.getElementById('modelSpace'),label=document.getElementById('modelLabel'),canvas=document.getElementById('stars'),ctx=canvas.getContext?.('2d');
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;let rx=-8,ry=0,drag=false,startX=0,startY=0,baseX=0,baseY=0,auto=!reduce,raf=0,particles=[],stars=[],w=0,h=0,dpr=1;
+ const models={
+  orb:{name:'01 / NEBULA CORE',html:'<div class="glow"></div><div class="body"></div><div class="band"></div><div class="band b2"></div><div class="band b3"></div><i class="spark"></i>'},
+  planet:{name:'02 / SATURN X',html:'<div class="glow"></div><div class="ring"></div><div class="ring r2"></div><div class="body"></div><div class="stripe"></div>'},
+  crystal:{name:'03 / PRISM CRYSTAL',html:'<div class="glow"></div><div class="gem"><i class="face f1"></i><i class="face f2"></i><i class="face f3"></i><i class="face f4"></i><i class="face f5"></i></div><div class="base"></div>'},
+  droid:{name:'04 / RIOUX AI DROID',html:'<div class="glow"></div><div class="head"><div class="visor"><i class="eye"></i><i class="eye"></i></div><i class="ear left"></i><i class="ear right"></i></div><div class="neck"></div><div class="body"><i class="chest"></i></div>'}
+ };
+ function setRotation(){space.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`}
+ function choose(kind){const item=models[kind];if(!item)return;const el=document.createElement('div');el.className='model '+kind;el.id='model';el.innerHTML=item.html;space.replaceChildren(el);stage.dataset.model=kind;label.textContent=item.name;document.querySelectorAll('[data-kind]').forEach(b=>b.classList.toggle('active',b.dataset.kind===kind));rx=-8;ry=0;setRotation()}
+ document.querySelectorAll('[data-kind]').forEach(b=>b.addEventListener('click',()=>choose(b.dataset.kind)));
+ stage.addEventListener('pointerdown',e=>{drag=true;startX=e.clientX;startY=e.clientY;baseX=rx;baseY=ry;stage.setPointerCapture?.(e.pointerId)});
+ stage.addEventListener('pointermove',e=>{if(!drag)return;rx=Math.max(-16,Math.min(16,baseX-(e.clientY-startY)*.16));ry=baseY+(e.clientX-startX)*.20;setRotation()});
+ const end=()=>{drag=false};stage.addEventListener('pointerup',end);stage.addEventListener('pointercancel',end);stage.addEventListener('lostpointercapture',end);
+ document.getElementById('autoRotate').addEventListener('click',e=>{auto=!auto;e.currentTarget.textContent=auto?'إيقاف الدوران':'تشغيل الدوران'});
+ document.getElementById('reset').addEventListener('click',()=>{rx=-8;ry=0;setRotation();choose('orb');auto=!reduce;document.getElementById('autoRotate').textContent=auto?'إيقاف الدوران':'تشغيل الدوران'});
+ document.getElementById('burst').addEventListener('click',()=>{const rect=stage.getBoundingClientRect(),cx=rect.width/2,cy=rect.height/2;for(let i=0;i<36;i++){const a=Math.random()*Math.PI*2,s=.55+Math.random()*2.1;particles.push({x:cx,y:cy,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:1,r:1+Math.random()*3})}});
+ function resize(){if(!ctx)return;const r=stage.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,1.5);w=r.width;h=r.height;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.min(58,Math.max(28,Math.floor(w*h/6500)))},()=>({x:Math.random()*w,y:Math.random()*h,r:.35+Math.random()*1.35,a:.2+Math.random()*.65,phase:Math.random()*6.28}))}
+ function draw(){if(!ctx)return;ctx.clearRect(0,0,w,h);stars.forEach((s,i)=>{const twinkle=.72+.28*Math.sin(performance.now()*.001+s.phase);ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(225,205,255,${s.a*twinkle})`;ctx.fill()});if(auto&&!drag){ry+=.035;setRotation()}for(let i=particles.length-1;i>=0;i--){const p=particles[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.985;p.vy*=.985;p.life-=.012;ctx.beginPath();ctx.arc(p.x,p.y,p.r*p.life,0,Math.PI*2);ctx.fillStyle=`rgba(190,130,255,${Math.max(0,p.life)})`;ctx.shadowBlur=16;ctx.shadowColor='#b77aff';ctx.fill();if(p.life<=0)particles.splice(i,1)}ctx.shadowBlur=0;raf=requestAnimationFrame(draw)}
+ resize();window.addEventListener('resize',resize,{passive:true});if(!ctx){document.getElementById('burst').disabled=true;}else if(!reduce)draw();else{stars.forEach(s=>{ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fillStyle=`rgba(225,205,255,${s.a})`;ctx.fill()});document.getElementById('autoRotate').textContent='تشغيل الدوران'}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0}else if(!document.hidden&&!reduce&&!raf)draw()});
+})();
+</script>
+
+<style id="rioux-motion-system-v20-6">
+:root {
+  --rx-motion-ease: cubic-bezier(.22,.75,.22,1);
+  --rx-motion-fast: 180ms;
+  --rx-motion-normal: 320ms;
+  --rx-motion-slow: 680ms;
+}
+html { scroll-behavior: smooth; }
+body, button, a, input, textarea, select, .btn, .card, .glass, .panel, .modal {
+  transition-timing-function: var(--rx-motion-ease);
+}
+button, a, .btn, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible, a:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible {
+  outline: 2px solid rgba(196,151,255,.88);
+  outline-offset: 3px;
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  button, .btn, [role="button"] {
+    transition: transform var(--rx-motion-fast) var(--rx-motion-ease),
+                box-shadow var(--rx-motion-normal) var(--rx-motion-ease),
+                background-color var(--rx-motion-normal) var(--rx-motion-ease),
+                border-color var(--rx-motion-normal) var(--rx-motion-ease);
+  }
+  button:hover, .btn:hover, [role="button"]:hover {
+    transform: translateY(-2px);
+  }
+  button:active, .btn:active, [role="button"]:active {
+    transform: translateY(0) scale(.985);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
+@media (max-width: 640px) {
+  html { scroll-behavior: auto; }
+}
+/* RIOUX V21 typography + responsive layout polish */
+:root{font-synthesis:none;text-rendering:optimizeLegibility}
+html{ -webkit-text-size-adjust:100%; text-size-adjust:100% }
+body{font-family:"IBM Plex Sans Arabic",Arial,sans-serif;line-height:1.8}
+button,input,select,textarea{font-family:"IBM Plex Sans Arabic",Arial,sans-serif}
+h1,h2,h3,h4,h5,h6,.section-title{font-family:"Alexandria","IBM Plex Sans Arabic",sans-serif;font-weight:800;letter-spacing:normal}
+p,li,label,small,.muted,.lead{font-family:"IBM Plex Sans Arabic",Arial,sans-serif}
+
+.intro h1{line-height:1.25;letter-spacing:0}
+.intro p{line-height:1.9}
+.stage-wrap,.stage{min-width:0}
+@media(max-width:600px){.intro h1{font-size:clamp(30px,9vw,46px)}.stage{min-height:320px;height:72vw}}
+
+</style>
+
+</body></html>
